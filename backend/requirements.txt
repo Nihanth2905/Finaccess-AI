@@ -1,0 +1,21 @@
+# API and configuration
+fastapi>=0.110,<1
+uvicorn[standard]>=0.27,<1
+python-multipart>=0.0.9
+pydantic-settings>=2.2,<3
+python-dotenv>=1.0,<2
+
+# PostgreSQL and LLM
+SQLAlchemy>=2.0,<3
+psycopg2-binary>=2.9,<3
+openai>=1.30,<2
+
+# OCR and image / QR processing
+paddlepaddle>=2.6,<3
+paddleocr>=2.7,<3
+Pillow>=10,<13
+pytesseract>=0.3.10,<1
+opencv-python-headless>=4.9,<5
+pyzbar>=0.1.9,<1
+qrcode[pil]>=7.4,<9
+pypdfium2>=5.9,<6

@@ -1,0 +1,36 @@
+import unittest
+
+from app.core.scam_engine import inspect_message
+
+
+class ScamEngineTest(unittest.TestCase):
+    def test_detects_common_telugu_and_kannada_scam_phrases(self) -> None:
+        cases = (
+            (
+                "మీ ఖాతా బ్లాక్ అవుతుంది. వెంటనే OTP చెప్పండి",
+                {"account_threat", "otp_pin"},
+            ),
+            (
+                "ನಿಮ್ಮ ಖಾತೆ ಬ್ಲಾಕ್ ಆಗುತ್ತದೆ. ತಕ್ಷಣ OTP ನೀಡಿ",
+                {"account_threat", "otp_pin"},
+            ),
+            (
+                "యాప్ ఇన్‌స్టాల్ చేసి డబ్బు పంపండి వెంటనే",
+                {"remote_access", "payment_pressure"},
+            ),
+            (
+                "ಆ್ಯಪ್ ಸ್ಥಾಪಿಸಿ. ಈಗಲೇ ಹಣ ಕಳುಹಿಸಿ",
+                {"remote_access", "payment_pressure"},
+            ),
+        )
+
+        for message, expected_signals in cases:
+            with self.subTest(message=message):
+                assessment = inspect_message(message)
+
+                self.assertEqual(assessment.risk_level, "high")
+                self.assertTrue(expected_signals.issubset(assessment.signal_codes))
+
+
+if __name__ == "__main__":
+    unittest.main()
