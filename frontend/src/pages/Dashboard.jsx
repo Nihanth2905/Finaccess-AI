@@ -1,36 +1,20 @@
 import { useState } from "react";
 
-import Check from "../components/Check";
+import BankForms from "../components/BankForms";
 import Guide from "../components/Guide";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 import Protect from "../components/Protect";
 import { getCopy } from "../services/copy";
-
-const moduleIds = ["guide", "check", "protect"];
-
-function BrandMark() {
-  return (
-    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-sm">
-      <img alt="FinAccess AI logo" className="h-8 w-8" src="/finaccess-logo.svg" />
-    </span>
-  );
-}
-
-function ModuleIcon({ id, text }) {
-  return (
-    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-xs font-extrabold text-brand-800">
-      {text[`${id}Icon`]}
-    </span>
-  );
-}
+const moduleIds = ["guide", "forms", "protect"];
 
 export default function Dashboard() {
   const [activeModule, setActiveModule] = useState("guide");
-  const [language, setLanguage] = useState("en");
+  const [language, setLanguage] = useState("te");
   const text = getCopy(language);
 
   const labels = {
     guide: { title: text.guide, description: text.guideShort },
+    forms: { title: text.forms, description: text.formsShort },
     check: { title: text.check, description: text.checkShort },
     protect: { title: text.protect, description: text.protectShort }
   };
@@ -40,7 +24,7 @@ export default function Dashboard() {
       <header className="border-b border-white/10 bg-brand-900 text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <BrandMark />
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-lg font-black text-brand-900 shadow-sm">FA</span>
             <div>
               <p className="text-lg font-extrabold tracking-tight sm:text-xl">FinAccess AI</p>
               <p className="text-xs text-emerald-100 sm:text-sm">{text.brandTagline}</p>
@@ -75,11 +59,9 @@ export default function Dashboard() {
                 role="tab"
                 type="button"
               >
-                {active ? (
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-xs font-extrabold">
-                    {text[`${id}Icon`]}
-                  </span>
-                ) : <ModuleIcon id={id} text={text} />}
+                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold ${active ? "bg-white/15" : "bg-emerald-50 text-brand-800"}`}>
+                  {text[`${id}Icon`] || text.formsIcon}
+                </span>
                 <span className="min-w-0">
                   <span className="block text-base font-extrabold sm:text-lg">{labels[id].title}</span>
                   <span className={`mt-0.5 block text-sm ${active ? "text-emerald-100" : "text-slate-500"}`}>
@@ -100,7 +82,7 @@ export default function Dashboard() {
           role="tabpanel"
         >
           {activeModule === "guide" && <Guide language={language} />}
-          {activeModule === "check" && <Check language={language} />}
+          {activeModule === "forms" && <BankForms language={language} />}
           {activeModule === "protect" && <Protect language={language} />}
         </section>
 
