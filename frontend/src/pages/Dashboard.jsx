@@ -9,7 +9,7 @@ const moduleIds = ["guide", "forms", "protect"];
 
 export default function Dashboard() {
   const [activeModule, setActiveModule] = useState("guide");
-  const [language, setLanguage] = useState("te");
+  const [language, setLanguage] = useState("en");
   const text = getCopy(language);
 
   const labels = {
