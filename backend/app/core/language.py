@@ -16,6 +16,8 @@ PROTECTION_COPY = {
         "shortened_url": "shortened link hides its destination",
         "url_credentials": "link contains sign-in information",
         "ip_address_url": "link uses a numeric network address",
+        "suspicious_domain": "link uses a placeholder or suspicious domain",
+        "brand_impersonation": "link appears to imitate a bank or payment brand",
         "verify": "Verify the request using the phone number or website printed on your bank card or official documents.",
         "secrets": "Do not share your OTP, PIN, password, or card security code.",
         "pause": "Do not click links, install apps, or send money until you have independently verified the request.",

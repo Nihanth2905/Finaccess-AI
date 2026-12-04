@@ -77,6 +77,18 @@ SHORTENER_HOSTS = {
     "tinyurl.com",
     "t.co",
 }
+BRAND_DOMAINS = {
+    "sbi": {"sbi.co.in"},
+    "hdfc": {"hdfcbank.com"},
+    "icici": {"icicibank.com"},
+    "axis": {"axisbank.com"},
+    "paytm": {"paytm.com"},
+    "phonepe": {"phonepe.com"},
+    "googlepay": {"google.com", "pay.google.com"},
+    "upi": {"npci.org.in", "upi.org.in"},
+    "rbi": {"rbi.org.in"},
+}
+RESERVED_HOST_SUFFIXES = (".example", ".example.com", ".test", ".invalid", ".localhost")
 
 
 @dataclass(frozen=True)
@@ -104,6 +116,16 @@ def _url_signal_codes(raw_url: str) -> list[str]:
         codes.append("insecure_url")
     if host.lower() in SHORTENER_HOSTS:
         codes.append("shortened_url")
+    normalized_host = host.lower().rstrip(".")
+    if normalized_host.endswith(RESERVED_HOST_SUFFIXES):
+        codes.append("suspicious_domain")
+    for brand, official_domains in BRAND_DOMAINS.items():
+        if brand in normalized_host and not any(
+            normalized_host == domain or normalized_host.endswith(f".{domain}")
+            for domain in official_domains
+        ):
+            codes.append("brand_impersonation")
+            break
     try:
         ipaddress.ip_address(host)
     except ValueError:
