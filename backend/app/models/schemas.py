@@ -88,6 +88,7 @@ class ProtectRequest(BaseModel):
 
 class ProtectResponse(BaseModel):
     risk_level: RiskLevel
+    signal_codes: list[str] = Field(default_factory=list)
     signals: list[str]
     next_steps: list[str]
     disclaimer: str

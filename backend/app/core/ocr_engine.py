@@ -8,8 +8,8 @@ from PIL import Image, UnidentifiedImageError
 from app.config import get_settings
 
 logger = logging.getLogger(__name__)
-PADDLE_LANGUAGES = {"en": "en", "te": "te", "kn": "ka"}
-TESSERACT_LANGUAGES = {"en": "eng", "te": "tel", "kn": "kan"}
+PADDLE_LANGUAGES = {"en": "en", "hi": "hi", "te": "te", "kn": "ka"}
+TESSERACT_LANGUAGES = {"en": "eng", "hi": "hin", "te": "tel", "kn": "kan"}
 SUPPORTED_IMAGE_FORMATS = {"JPEG", "PNG", "WEBP", "TIFF"}
 MAX_IMAGE_PIXELS = 40_000_000
 
@@ -83,7 +83,7 @@ def extract_text(image_path: str | Path, language: str = "en") -> str:
         text = _paddle_text(str(path), language)
         if text:
             return text
-    except (ImportError, OSError, RuntimeError, TypeError, ValueError) as exc:
+    except Exception as exc:
         paddle_error = exc
         logger.warning("PaddleOCR failed; trying Tesseract (%s).", type(exc).__name__)
 
@@ -98,11 +98,11 @@ def extract_text(image_path: str | Path, language: str = "en") -> str:
                 image,
                 lang=TESSERACT_LANGUAGES.get(language, "eng"),
             ).strip()
-    except (ImportError, OSError, RuntimeError, TypeError, ValueError) as exc:
+    except Exception as exc:
         logger.error("Tesseract OCR is unavailable (%s).", type(exc).__name__)
         try:
             text = _bundled_tesseract_text(path, language)
-        except (ImportError, OSError, RuntimeError, TypeError, ValueError) as bundled_exc:
+        except Exception as bundled_exc:
             raise OCRUnavailableError(
                 "OCR could not process this image. Install the backend OCR dependencies."
             ) from bundled_exc

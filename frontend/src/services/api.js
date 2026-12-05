@@ -2,13 +2,19 @@ import { getCopy } from "./copy";
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(/\/$/, "");
 
+function copyError(key, message) {
+  const error = new Error(message);
+  error.copyKey = key;
+  return error;
+}
+
 async function request(path, options, language = "en") {
   const text = getCopy(language);
   let response;
   try {
     response = await fetch(`${API_BASE_URL}${path}`, options);
   } catch {
-    throw new Error(text.apiUnavailable);
+    throw copyError("apiUnavailable", text.apiUnavailable);
   }
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -16,24 +22,29 @@ async function request(path, options, language = "en") {
     const detailText = typeof detail === "string" ? detail : "";
     if (response.status === 503) {
       if (path === "/api/guide/ask") {
-        throw new Error(/not configured/i.test(detailText) ? text.guideNotConfigured : text.guideProviderUnavailable);
+        const key = /not configured/i.test(detailText) ? "guideNotConfigured" : "guideProviderUnavailable";
+        throw copyError(key, text[key]);
       }
-      throw new Error(path.startsWith("/api/protect") ? text.protectServiceError : text.serviceError);
+      const key = path.startsWith("/api/protect") ? "protectServiceError" : "serviceError";
+      throw copyError(key, text[key]);
     }
-    if (response.status >= 500) throw new Error(text.serviceError);
-    if (response.status === 413) throw new Error(text.tooLarge);
+    if (response.status >= 500) {
+      const key = path.startsWith("/api/protect") ? "protectServiceError" : "serviceError";
+      throw copyError(key, text[key]);
+    }
+    if (response.status === 413) throw copyError("tooLarge", text.tooLarge);
     if (path === "/api/protect/analyze-image" && response.status === 415) {
-      throw new Error(text.unsupportedImageType);
+      throw copyError("unsupportedImageType", text.unsupportedImageType);
     }
     if (path === "/api/protect/analyze-image" && response.status === 422) {
-      throw new Error(text.unreadableImage);
+      throw copyError("unreadableImage", text.unreadableImage);
     }
     const message = typeof detail === "string"
       ? detail
       : Array.isArray(detail)
         ? detail.map((item) => item.msg).filter(Boolean).join(" ")
         : text.serviceError;
-    throw new Error(message);
+    throw copyError("serviceError", message || text.serviceError);
   }
   return payload;
 }

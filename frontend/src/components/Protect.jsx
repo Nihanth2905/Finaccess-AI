@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import AlertCard from "./AlertCard";
 import { analyzeMessage, analyzeProtectionImage } from "../services/api";
 import { getCopy } from "../services/copy";
+import { localizeProtectResult } from "../services/protectCopy";
 
 const modes = ["message", "url", "image"];
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
@@ -26,7 +27,7 @@ export default function Protect({ language }) {
   const [errorKey, setErrorKey] = useState("");
   const [loading, setLoading] = useState(false);
   const requestId = useRef(0);
-  const lastSubmission = useRef(null);
+  const currentLanguage = useRef(language);
 
   const runAnalysis = useCallback(async (submission, responseLanguage) => {
     const currentRequestId = ++requestId.current;
@@ -45,11 +46,12 @@ export default function Protect({ language }) {
           responseLanguage
         );
       if (requestId.current === currentRequestId) {
-        setResult(nextResult);
+        setResult(localizeProtectResult(nextResult, currentLanguage.current));
       }
     } catch (requestError) {
       if (requestId.current === currentRequestId) {
-        setError(requestError.message);
+        setErrorKey(requestError.copyKey || "");
+        setError(requestError.copyKey ? "" : requestError.message);
       }
     } finally {
       if (requestId.current === currentRequestId) {
@@ -59,15 +61,13 @@ export default function Protect({ language }) {
   }, []);
 
   useEffect(() => {
-    const submission = lastSubmission.current;
-    if (!submission || submission.language === language) return;
-    submission.language = language;
-    void runAnalysis(submission, language);
-  }, [language, runAnalysis]);
+    currentLanguage.current = language;
+    setError("");
+    setResult((current) => localizeProtectResult(current, language));
+  }, [language]);
 
   function resetResult() {
     requestId.current += 1;
-    lastSubmission.current = null;
     setResult(null);
     setError("");
     setErrorKey("");
@@ -88,7 +88,6 @@ export default function Protect({ language }) {
     }
 
     const submission = { mode, message, urlText, image, language };
-    lastSubmission.current = submission;
     void runAnalysis(submission, language);
   }
 

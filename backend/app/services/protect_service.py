@@ -1,3 +1,5 @@
+import logging
+
 from fastapi import UploadFile
 from starlette.concurrency import run_in_threadpool
 
@@ -12,6 +14,8 @@ from app.core.scam_engine import ScamAssessment, extract_qr_contents, inspect_me
 from app.models.schemas import LanguageCode, ProtectRequest, ProtectResponse
 from app.utils.file_handler import temporary_upload
 
+logger = logging.getLogger(__name__)
+
 
 def _to_response(assessment: ScamAssessment, language: LanguageCode) -> ProtectResponse:
     signals, next_steps = protection_copy(
@@ -21,6 +25,7 @@ def _to_response(assessment: ScamAssessment, language: LanguageCode) -> ProtectR
     )
     return ProtectResponse(
         risk_level=assessment.risk_level,
+        signal_codes=assessment.signal_codes,
         signals=signals,
         next_steps=next_steps,
         disclaimer=protection_disclaimer(language),
@@ -45,13 +50,23 @@ async def analyze_image(
     """Temporarily OCR/decode a screenshot, then discard the image file."""
     async with temporary_upload(upload, max_upload_mb) as temp_path:
         await run_in_threadpool(validate_image_file, temp_path)
-        qr_contents = await run_in_threadpool(extract_qr_contents, temp_path)
+        try:
+            qr_contents = await run_in_threadpool(extract_qr_contents, temp_path)
+        except Exception as exc:
+            # A QR decoder failure should not prevent the OCR fallback from
+            # checking a readable image.
+            logger.exception("QR decoding failed (%s).", type(exc).__name__)
+            qr_contents = []
+        # The QR-image mode is primarily a QR scanner. Once a QR payload has
+        # been decoded, OCR adds no useful signal and can fail on large or
+        # stylized images, turning a valid scan into a generic server error.
         text = ""
         ocr_error: NoTextDetectedError | OCRUnavailableError | None = None
-        try:
-            text = await run_in_threadpool(extract_text, temp_path, language)
-        except (NoTextDetectedError, OCRUnavailableError) as exc:
-            ocr_error = exc
+        if not qr_contents:
+            try:
+                text = await run_in_threadpool(extract_text, temp_path, language)
+            except (NoTextDetectedError, OCRUnavailableError) as exc:
+                ocr_error = exc
 
         if not text.strip() and not qr_contents:
             if isinstance(ocr_error, NoTextDetectedError):

@@ -6,6 +6,7 @@ from openai import OpenAI
 
 from app.config import get_settings
 from app.core.language import language_name
+from app.core.loan_document_translations import LOAN_DOCUMENT_TRANSLATIONS
 from app.models.schemas import GuideRequest, LanguageCode
 
 
@@ -860,6 +861,8 @@ _LOAN_DOCUMENTS_TE = {
     ),
 }
 for _entry in KNOWLEDGE_BASE:
+    for _language, _translation in LOAN_DOCUMENT_TRANSLATIONS.get(_entry["topic"], {}).items():
+        _entry["content"][_language] = _translation
     if _entry["topic"] in _LOAN_DOCUMENTS_HI:
         _entry["title"]["hi"] = _LOAN_DOCUMENT_TITLES_HI[_entry["topic"]]
         _entry["content"]["hi"] = _LOAN_DOCUMENTS_HI[_entry["topic"]]
