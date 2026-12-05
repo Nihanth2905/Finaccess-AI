@@ -30,12 +30,14 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins(self) -> list[str]:
-        """Parse a comma-separated origin list without adding wildcard origins."""
-        return [
+        """Allow local development and the deployed Render frontend origin."""
+        configured_origins = [
             origin.strip().rstrip("/")
             for origin in self.frontend_origins.split(",")
             if origin.strip()
         ]
+        deployed_frontend = "https://finaccess-ai-1.onrender.com"
+        return list(dict.fromkeys([*configured_origins, deployed_frontend]))
 
 
 @lru_cache
