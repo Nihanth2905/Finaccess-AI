@@ -2,8 +2,7 @@ const languages = [
   { code: "en", label: "English" },
   { code: "te", label: "తెలుగు" },
   { code: "hi", label: "हिन्दी" },
-  { code: "kn", label: "ಕನ್ನಡ" },
-  { code: "ta", label: "தமிழ்" }
+  { code: "kn", label: "ಕನ್ನಡ" }
 ];
 
 export default function LanguageSwitcher({ value, onChange, label = "Language" }) {

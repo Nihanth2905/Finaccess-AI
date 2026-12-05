@@ -1,6 +1,11 @@
 from typing import Literal
 
-SUPPORTED_LANGUAGES = {"en": "English", "te": "Telugu", "kn": "Kannada"}
+SUPPORTED_LANGUAGES = {
+    "en": "English",
+    "hi": "Hindi",
+    "kn": "Kannada",
+    "te": "Telugu",
+}
 RiskLevel = Literal["low", "caution", "high"]
 
 PROTECTION_COPY = {

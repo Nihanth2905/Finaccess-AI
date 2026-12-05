@@ -60,6 +60,19 @@ def _paddle_text(image_path: str, language: str) -> str:
     return "\n".join(lines)
 
 
+def _bundled_tesseract_text(image_path: Path, language: str) -> str:
+    """Use the project's bundled Tesseract wheel when no system binary is installed."""
+    import tessdata
+    from tesserocr import get_languages, image_to_text
+
+    data_path = tessdata.data_path()
+    available_languages = set(get_languages(data_path)[1])
+    requested_language = TESSERACT_LANGUAGES.get(language, "eng")
+    ocr_language = requested_language if requested_language in available_languages else "eng"
+    with Image.open(image_path) as image:
+        return image_to_text(image, lang=ocr_language, path=data_path).strip()
+
+
 def extract_text(image_path: str | Path, language: str = "en") -> str:
     """Extract image text with PaddleOCR first and Tesseract as a fallback."""
     path = Path(image_path)
@@ -85,11 +98,14 @@ def extract_text(image_path: str | Path, language: str = "en") -> str:
                 image,
                 lang=TESSERACT_LANGUAGES.get(language, "eng"),
             ).strip()
-    except (ImportError, OSError, RuntimeError, ValueError) as exc:
+    except (ImportError, OSError, RuntimeError, TypeError, ValueError) as exc:
         logger.error("Tesseract OCR is unavailable (%s).", type(exc).__name__)
-        raise OCRUnavailableError(
-            "OCR could not process this image. Install/configure PaddleOCR or Tesseract."
-        ) from exc
+        try:
+            text = _bundled_tesseract_text(path, language)
+        except (ImportError, OSError, RuntimeError, TypeError, ValueError) as bundled_exc:
+            raise OCRUnavailableError(
+                "OCR could not process this image. Install the backend OCR dependencies."
+            ) from bundled_exc
 
     if text:
         return text

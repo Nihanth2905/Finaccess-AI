@@ -10,7 +10,12 @@ async function request(path, options) {
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     const detail = payload.detail;
-    throw new Error(typeof detail === "string" ? detail : "The service could not complete your request.");
+    const message = typeof detail === "string"
+      ? detail
+      : Array.isArray(detail)
+        ? detail.map((item) => item.msg).filter(Boolean).join(" ")
+        : "The service could not complete your request.";
+    throw new Error(message);
   }
   return payload;
 }

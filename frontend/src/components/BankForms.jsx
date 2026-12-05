@@ -1,15 +1,140 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const banks = [
   "State Bank of India",
-  "Union Bank of India",
   "Canara Bank",
-  "Karnataka Grameena Bank",
-  "Andhra Pradesh Grameena Vikas Bank",
-  "Other public sector / RRB"
+  "Karnataka Grameen Bank",
+  "Andhra Pradesh Grameena Bank"
 ];
 
-const formTypes = ["Deposit", "Withdrawal", "Account Opening", "Loan", "KYC"];
+const bankForms = {
+  "State Bank of India": [
+    { type: "individualAccount", title: "Account Opening Form for Resident Individuals (English)", language: "en", file: "SBI Account Opening Form-Resident Individual-English (1)_copy.pdf" },
+    { type: "individualAccount", title: "Account Opening Form for Resident Individuals (Hindi)", language: "hi", file: "SBI Account Opening Form-Resident Individual-Hindi.pdf" },
+    { type: "individualAccount", title: "Account Opening Form for Resident Individuals (Kannada)", language: "kn", file: "SBI ACCOUNT OPENING FORM-RESIDENT INDIVIDUAL-KANNADA.pdf" },
+    { type: "individualAccount", title: "Account Opening Form for Resident Individuals (Telugu)", language: "te", file: "SBI Account Opening Form-Resident Individual-Telugu.pdf" },
+    { type: "nominationAccount", title: "Account Opening Form for SB / TD with Nomination (Kannada)", language: "kn", file: "account-opening-form-for-individuals-sb-td-nomination-kannada_copy.pdf" },
+    { type: "deposit", title: "Deposit Slip (English)", language: "en", file: "SBI Deposit Slip-English (1)_copy.pdf" },
+    { type: "deposit", title: "Deposit Slip (Hindi)", language: "hi", file: "SBI Deposit Slip-Hindi.pdf" },
+    { type: "deposit", title: "Deposit Slip (Kannada)", language: "kn", file: "SBI Deposit Slip-KANNADA.pdf" },
+    { type: "deposit", title: "Deposit Slip (Telugu)", language: "te", file: "SBI Deposit Slip-TELUGU.pdf" },
+    { type: "withdrawal", title: "Withdrawal Slip (English)", language: "en", file: "SBI Withdrawal Slip-English (1)_copy.pdf" },
+    { type: "withdrawal", title: "Withdrawal Slip (Hindi)", language: "hi", file: "SBI Withdrawal Slip-Hindi (1).pdf" },
+    { type: "withdrawal", title: "Withdrawal Slip (Kannada)", language: "kn", file: "SBI WITHDRAWAL SLIP-KANNADA.pdf" },
+    { type: "withdrawal", title: "Withdrawal Slip (Telugu)", language: "te", file: "SBI WITHDRAWAL SLIP-TELUGU (1).pdf" },
+    { type: "agricultureLoan", title: "Agriculture Loan Application Form (English)", language: "en", file: "SBI Agriculture Loan Application Form-English_copy.pdf" },
+    { type: "agricultureLoan", title: "Agriculture Loan Application Form (Hindi)", language: "hi", file: "SBI Agriculture Loan Application Form-Hindi.pdf" },
+    { type: "agricultureLoan", title: "Agriculture Loan Application Form (Kannada)", language: "kn", file: "SBI Agriculture Loan Application Form -  Kannada.pdf" },
+    { type: "agricultureLoan", title: "Agriculture Loan Application Form (Telugu)", language: "te", file: "SBI Agriculture Loan Application Form - Telugu.pdf" }
+  ],
+  "Canara Bank": [
+    { type: "individualAccount", title: "Account Opening Form for Resident Individuals (English)", language: "en", file: "canara-account-opening-en.pdf" },
+    { type: "individualAccount", title: "Account Opening Form for Resident Individuals (Hindi)", language: "hi", file: "canara-account-opening-hi.pdf" },
+    { type: "individualAccount", title: "Account Opening Form for Resident Individuals (Kannada)", language: "kn", file: "canara-account-opening-kn.pdf" },
+    { type: "individualAccount", title: "Account Opening Form for Resident Individuals (Telugu)", language: "te", file: "canara-account-opening-te.pdf" },
+    { type: "agricultureLoan", title: "Agriculture Loan Application Form (English)", language: "en", file: "canara-agriculture-en.pdf" },
+    { type: "agricultureLoan", title: "Agriculture Loan Application Form (Hindi)", language: "hi", file: "canara-agriculture-hi.pdf" },
+    { type: "agricultureLoan", title: "Agriculture Loan Application Form (Kannada)", language: "kn", file: "canara-agriculture-kn.pdf" },
+    { type: "agricultureLoan", title: "Agriculture Loan Application Form (Telugu)", language: "te", file: "canara-agriculture-te.pdf" },
+    { type: "deposit", title: "Deposit Slip (English)", language: "en", file: "canara-deposit-en.pdf" },
+    { type: "deposit", title: "Deposit Slip (Hindi)", language: "hi", file: "canara-deposit-hi.pdf" },
+    { type: "deposit", title: "Deposit Slip (Kannada)", language: "kn", file: "canara-deposit-kn.pdf" },
+    { type: "deposit", title: "Deposit Slip (Telugu)", language: "te", file: "canara-deposit-te.pdf" },
+    { type: "withdrawal", title: "Withdrawal Slip (English)", language: "en", file: "canara-withdrawal-en.pdf" },
+    { type: "withdrawal", title: "Withdrawal Slip (Hindi)", language: "hi", file: "canara-withdrawal-hi.pdf" },
+    { type: "withdrawal", title: "Withdrawal Slip (Kannada)", language: "kn", file: "canara-withdrawal-kn.pdf" },
+    { type: "withdrawal", title: "Withdrawal Slip (Telugu)", language: "te", file: "canara-withdrawal-te.pdf" }
+  ],
+  "Karnataka Grameen Bank": [
+    { type: "individualAccount", title: "Account Opening Form (Kannada and English)", language: "en", file: "karnataka-account-opening-kn-en.pdf" },
+    { type: "individualAccount", title: "Account Opening Form (Kannada and English)", language: "kn", file: "karnataka-account-opening-kn-en.pdf" },
+    { type: "shgAccount", title: "SHG Savings Bank Account Opening Form", language: "en", file: "Karnataka Bank SHG SB ACCOUNT OPENING FORM_compressed_copy.pdf" },
+    { type: "dormantActivationProcedure", title: "Procedure for Dormant / Inoperative Account Activation (English)", language: "en", file: "kgb-dormant-account-activation-procedure.pdf" },
+    { type: "dormantActivationRequest", title: "Dormant / Inoperative Account Activation Request (English)", language: "en", file: "kgb-dormant-account-activation-request.pdf" },
+    { type: "customerRequest", title: "Customer Request Letter for Various Services (English)", language: "en", file: "kgb-customer-request-various-services.pdf" }
+  ],
+  "Andhra Pradesh Grameena Bank": [
+    { type: "deposit", title: "Deposit Slip", language: "en", file: "Andhra gramin Deposit Slip_copy.pdf" },
+    { type: "withdrawal", title: "Withdrawal Slip", language: "en", file: "Andhra gramin Withdrawal Slip_copy.pdf" },
+    { type: "neftRtgs", title: "NEFT / RTGS Application (English)", language: "en", file: "apgb-neft-rtgs-application.pdf" },
+    { type: "ddApplication", title: "Bankers' Cheque / Draft / Pay Order Application (English)", language: "en", file: "apgb-dd-application.pdf" }
+  ]
+};
+
+const localizedFormTitles = {
+  en: {
+    individualAccount: "Account Opening Form for Resident Individuals",
+    nominationAccount: "SB / TD Account Opening Form with Nomination",
+    deposit: "Deposit Slip",
+    withdrawal: "Withdrawal Slip",
+    agricultureLoan: "Agriculture Loan Application Form",
+    nationalSavingsAccount: "Account Opening Form for National Savings Schemes",
+    loanWithdrawal: "Loan / Withdrawal Application Form",
+    payIn: "Pay-in / Deposit Slip",
+    shgAccount: "SHG Savings Bank Account Opening Form"
+  },
+  te: {
+    individualAccount: "వ్యక్తిగత ఖాతా ప్రారంభ దరఖాస్తు",
+    nominationAccount: "నామినేషన్‌తో SB / TD ఖాతా ప్రారంభ దరఖాస్తు",
+    deposit: "డిపాజిట్ స్లిప్",
+    withdrawal: "విత్‌డ్రాయల్ స్లిప్",
+    agricultureLoan: "వ్యవసాయ రుణ దరఖాస్తు ఫారం",
+    nationalSavingsAccount: "జాతీయ పొదుపు పథకాల ఖాతా ప్రారంభ దరఖాస్తు",
+    loanWithdrawal: "రుణం / ఉపసంహరణ దరఖాస్తు",
+    payIn: "చెల్లింపు / డిపాజిట్ స్లిప్",
+    shgAccount: "స్వయం సహాయక సంఘం పొదుపు ఖాతా ప్రారంభ దరఖాస్తు"
+  },
+  hi: {
+    individualAccount: "व्यक्तिगत खाता खोलने का फॉर्म",
+    nominationAccount: "नामांकन सहित SB / TD खाता खोलने का फॉर्म",
+    deposit: "जमा पर्ची",
+    withdrawal: "निकासी पर्ची",
+    agricultureLoan: "कृषि ऋण आवेदन पत्र",
+    nationalSavingsAccount: "राष्ट्रीय बचत योजनाओं के लिए खाता खोलने का आवेदन",
+    loanWithdrawal: "ऋण / निकासी आवेदन पत्र",
+    payIn: "जमा पर्ची",
+    shgAccount: "स्वयं सहायता समूह बचत खाता खोलने का फॉर्म"
+  },
+  kn: {
+    individualAccount: "ವೈಯಕ್ತಿಕ ಖಾತೆ ತೆರೆಯುವ ಅರ್ಜಿ",
+    nominationAccount: "ನಾಮನಿರ್ದೇಶನದೊಂದಿಗೆ SB / TD ಖಾತೆ ತೆರೆಯುವ ಅರ್ಜಿ",
+    deposit: "ಠೇವಣಿ ಚೀಟಿ",
+    withdrawal: "ಹಣ ಹಿಂಪಡೆಯುವ ಚೀಟಿ",
+    agricultureLoan: "ಕೃಷಿ ಸಾಲದ ಅರ್ಜಿ",
+    nationalSavingsAccount: "ರಾಷ್ಟ್ರೀಯ ಉಳಿತಾಯ ಯೋಜನೆಗಳ ಖಾತೆ ತೆರೆಯುವ ಅರ್ಜಿ",
+    loanWithdrawal: "ಸಾಲ / ಹಣ ಹಿಂಪಡೆಯುವ ಅರ್ಜಿ",
+    payIn: "ಪಾವತಿ / ಠೇವಣಿ ಚೀಟಿ",
+    shgAccount: "ಸ್ವಸಹಾಯ ಗುಂಪಿನ ಉಳಿತಾಯ ಖಾತೆ ತೆರೆಯುವ ಅರ್ಜಿ"
+  }
+};
+
+const localizedBankNames = {
+  te: {
+    "State Bank of India": "స్టేట్ బ్యాంక్ ఆఫ్ ఇండియా",
+    "Canara Bank": "కెనరా బ్యాంక్",
+    "Karnataka Grameen Bank": "కర్ణాటక గ్రామీణ బ్యాంక్",
+    "Andhra Pradesh Grameena Bank": "ఆంధ్రప్రదేశ్ గ్రామీణ బ్యాంక్"
+  },
+  hi: {
+    "State Bank of India": "भारतीय स्टेट बैंक",
+    "Canara Bank": "केनरा बैंक",
+    "Karnataka Grameen Bank": "कर्नाटक ग्रामीण बैंक",
+    "Andhra Pradesh Grameena Bank": "आंध्र प्रदेश ग्रामीण बैंक"
+  },
+  kn: {
+    "State Bank of India": "ಭಾರತೀಯ ಸ್ಟೇಟ್ ಬ್ಯಾಂಕ್",
+    "Canara Bank": "ಕೆನರಾ ಬ್ಯಾಂಕ್",
+    "Karnataka Grameen Bank": "ಕರ್ನಾಟಕ ಗ್ರಾಮೀಣ ಬ್ಯಾಂಕ್",
+    "Andhra Pradesh Grameena Bank": "ಆಂಧ್ರ ಪ್ರದೇಶ ಗ್ರಾಮೀಣ ಬ್ಯಾಂಕ್"
+  }
+};
+
+const localizedFormUi = {
+  en: { unavailable: "No forms are available for this bank in the selected language." },
+  te: { unavailable: "ఎంచుకున్న భాషలో ఈ బ్యాంక్ ఫారమ్‌లు అందుబాటులో లేవు." },
+  hi: { unavailable: "चुनी गई भाषा में इस बैंक के फॉर्म उपलब्ध नहीं हैं।" },
+  kn: { unavailable: "ಆಯ್ಕೆ ಮಾಡಿದ ಭಾಷೆಯಲ್ಲಿ ಈ ಬ್ಯಾಂಕಿನ ಫಾರ್ಮ್‌ಗಳು ಲಭ್ಯವಿಲ್ಲ." }
+};
 
 const optionCopy = {
   en: {
@@ -156,42 +281,6 @@ const optionCopy = {
     relation: "ಸಂಬಂಧ",
     formNames: { Deposit: "ಠೇವಣಿ", Withdrawal: "ಹಣ ಹಿಂಪಡೆಯುವುದು", "Account Opening": "ಖಾತೆ ತೆರೆಯುವುದು", Loan: "ಸಾಲ", KYC: "KYC ನವೀಕರಣ" }
   },
-  ta: {
-    otherBank: "மற்ற அரசு / கிராம வங்கி",
-    undertaking: "இந்திய அரசின் நிறுவனம்",
-    idProofTypes: "ஆதார் / PAN / வாக்காளர் அடையாள அட்டை",
-    aadhaar: "ஆதார்",
-    depositSlip: "ரொக்கம் / காசோலை வைப்பு சீட்டு",
-    applicationSlip: "விண்ணப்பம் / சீட்டு",
-    formWord: "படிவம்",
-    cashCheque: "ரொக்கம் / காசோலை",
-    denomination: "நோட்டு மதிப்பு",
-    noteCount: "நோட்டுகளின் எண்ணிக்கை",
-    amountLabel: "தொகை",
-    withdrawalMode: "ரொக்கம் / காசோலை மூலம் எடுத்தல்",
-    kycMobile: "KYC மொபைல் புதுப்பிப்பு",
-    branchStamp: "கிளை முத்திரை / தேதி",
-    bankOfficial: "வங்கி அலுவலர்",
-    chequeDetails: "காசோலை எண் / தேதி / வங்கி",
-    accountOpeningTitle: "தனிநபர் கணக்கு திறப்பு விண்ணப்பம்",
-    personalDetails: "தனிப்பட்ட விவரங்கள்",
-    residentialAddress: "வசிக்கும் முகவரி",
-    documentsNomination: "ஆவணங்கள் மற்றும் நாமினி விவரம்",
-    accountType: "கணக்கு வகை",
-    titleField: "பெயருக்கு முன்",
-    firstName: "முதல் பெயர்",
-    middleLastName: "நடு பெயர் / கடைசி பெயர்",
-    dateOfBirth: "பிறந்த தேதி",
-    villageCity: "கிராமம் / நகரம்",
-    pinDistrict: "PIN / வட்டம் / மாவட்டம்",
-    email: "மின்னஞ்சல்",
-    addressLine1: "முகவரி வரி 1",
-    addressLine2: "முகவரி வரி 2",
-    accountTypes: "சேமிப்பு / நடப்பு / பிற கணக்கு",
-    teller: "காசாளர் கையொப்பக் குறி",
-    relation: "உறவு",
-    formNames: { Deposit: "வைப்பு", Withdrawal: "பணம் எடுத்தல்", "Account Opening": "கணக்கு திறத்தல்", Loan: "கடன்", KYC: "KYC புதுப்பிப்பு" }
-  }
 };
 
 const translations = {
@@ -203,7 +292,7 @@ const translations = {
     cheque: "Cheque", denomination: "Denomination details", purpose: "Purpose",
     nominee: "Nominee name", id: "ID proof", addressProof: "Address proof",
     occupation: "Occupation", income: "Annual income", branch: "Branch",
-    languageOffer: "Would you like this form in Telugu, English, Hindi, Kannada or Tamil?",
+    languageOffer: "Would you like this form in Telugu, English, Hindi or Kannada?",
     steps: ["Write your name exactly as in the bank account.", "Enter account number and branch carefully.", "Write amount in figures and words.", "Sign only at the bank counter or when required."],
     bankMissing: "Which bank form do you need? SBI, Canara, Union or Grameena Bank?",
     fatherName: "Father / Husband name",
@@ -220,7 +309,7 @@ const translations = {
     cheque: "చెక్", denomination: "నోట్ల వివరాలు", purpose: "కారణం",
     nominee: "నామినీ పేరు", id: "గుర్తింపు పత్రం", addressProof: "చిరునామా పత్రం",
     occupation: "ఉద్యోగం", income: "సంవత్సర ఆదాయం", branch: "శాఖ",
-    languageOffer: "ఈ ఫారమ్‌ను తెలుగు, ఇంగ్లీష్, హిందీ, కన్నడ లేదా తమిళంలో కావాలా?",
+    languageOffer: "ఈ ఫారమ్‌ను తెలుగు, ఇంగ్లీష్, హిందీ లేదా కన్నడలో కావాలా?",
     steps: ["మీ పేరు బ్యాంకు ఖాతాలో ఉన్నట్లు రాయండి.", "ఖాతా నెంబర్ మరియు శాఖను జాగ్రత్తగా రాయండి.", "మొత్తాన్ని అంకెల్లో మరియు అక్షరాల్లో రాయండి.", "అవసరమైన చోట మాత్రమే సంతకం లేదా బొట్టు పెట్టండి."],
     bankMissing: "ఏ బ్యాంకు ఫారమ్ కావాలి? SBI, Canara, Union లేదా Grameena Bank?",
     fatherName: "తండ్రి / భర్త పేరు",
@@ -238,7 +327,7 @@ const translations = {
     denomination: "नोटों का विवरण", purpose: "उद्देश्य", nominee: "नॉमिनी का नाम",
     id: "पहचान पत्र", addressProof: "पता प्रमाण", occupation: "व्यवसाय",
     income: "वार्षिक आय", branch: "शाखा",
-    languageOffer: "क्या आपको यह फॉर्म तेलुगु, अंग्रेज़ी, हिन्दी, कन्नड़ या तमिल में चाहिए?",
+    languageOffer: "क्या आपको यह फॉर्म तेलुगु, अंग्रेज़ी, हिन्दी या कन्नड़ में चाहिए?",
     steps: ["बैंक खाते के अनुसार पूरा नाम लिखें।", "खाता संख्या और शाखा ध्यान से भरें।", "राशि अंक और शब्दों में लिखें।", "जहाँ कहा जाए, वहाँ हस्ताक्षर या अंगूठा लगाएँ।"],
     bankMissing: "किस बैंक का फॉर्म चाहिए? SBI, Canara, Union या Grameena Bank?",
     fatherName: "पिता / पति का नाम", photo: "फोटो लगाएँ",
@@ -254,29 +343,13 @@ const translations = {
     cheque: "ಚೇಕ್", denomination: "ನೋಟಿನ ವಿವರ", purpose: "ಉದ್ದೇಶ",
     nominee: "ನಾಮಿನಿ ಹೆಸರು", id: "ಗುರುತಿನ ಪುರಾವೆ", addressProof: "ವಿಳಾಸ ಪುರಾವೆ",
     occupation: "ಉದ್ಯೋಗ", income: "ವಾರ್ಷಿಕ ಆದಾಯ", branch: "ಶಾಖೆ",
-    languageOffer: "ಈ ಫಾರ್ಮ್ ತೆಲುಗು, ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ, ಕನ್ನಡ ಅಥವಾ ತಮಿಳಿನಲ್ಲಿ ಬೇಕೇ?",
+    languageOffer: "ಈ ಫಾರ್ಮ್ ತೆಲುಗು, ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಬೇಕೇ?",
     steps: ["ಹೆಸರನ್ನು ಬ್ಯಾಂಕ್ ಖಾತೆಯಲ್ಲಿರುವಂತೆ ಬರೆಯಿರಿ.", "ಖಾತೆ ಸಂಖ್ಯೆ ಮತ್ತು ಶಾಖೆಯನ್ನು ಜಾಗರೂಕತೆಯಿಂದ ಬರೆಯಿರಿ.", "ಮೊತ್ತವನ್ನು ಅಂಕೆಗಳಲ್ಲಿ ಮತ್ತು ಅಕ್ಷರಗಳಲ್ಲಿ ಬರೆಯಿರಿ.", "ಅಗತ್ಯವಿದ್ದಾಗ ಮಾತ್ರ ಸಹಿ ಅಥವಾ ಹೆಬ್ಬೆರಳಿನ ಗುರುತು ಹಾಕಿ."],
     bankMissing: "ಯಾವ ಬ್ಯಾಂಕ್ ಫಾರ್ಮ್ ಬೇಕು? SBI, Canara, Union ಅಥವಾ Grameena Bank?",
     fatherName: "ತಂದೆ / ಗಂಡನ ಹೆಸರು", photo: "ಫೋಟೋ ಅಂಟಿಸಿ",
     maleFemale: "ಪುರುಷ / ಮಹಿಳೆ / ಇತರೆ", addressShort: "ಪೂರ್ಣ ವಿಳಾಸ ಬರೆಯಿರಿ",
     encourage: "ಜಾಗರೂಕತೆಯಿಂದ ತುಂಬಿದರೆ ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಸಮಸ್ಯೆ ಇರುವುದಿಲ್ಲ."
   },
-  ta: {
-    title: "வெற்று வங்கி படிவம்", bank: "வங்கி", form: "படிவம்", generate: "வெற்று படிவம் காட்டு",
-    guidance: "இந்த படிவத்தை எப்படி நிரப்புவது",
-    account: "கணக்கு எண்", name: "கணக்கு வைத்திருப்பவர் பெயர்", address: "முகவரி",
-    amount: "தொகை", amountWords: "எழுத்தில் தொகை", date: "தேதி",
-    signature: "கையெழுத்து / விரல் ரேகை", mobile: "மொபைல் எண்", cash: "ரொக்கம்",
-    cheque: "காசோலை", denomination: "நோட்டு விவரம்", purpose: "காரணம்",
-    nominee: "பெயரளிப்பாளர் பெயர்", id: "அடையாள சான்று", addressProof: "முகவரி சான்று",
-    occupation: "தொழில்", income: "ஆண்டு வருமானம்", branch: "கிளை",
-    languageOffer: "இந்தப் படிவம் தெலுங்கு, ஆங்கிலம், இந்தி, கன்னடம் அல்லது தமிழில் வேண்டுமா?",
-    steps: ["வங்கி கணக்கில் உள்ள பெயரையே எழுதவும்.", "கணக்கு எண் மற்றும் கிளையை கவனமாக எழுதவும்.", "தொகையை எண்ணிலும் எழுத்திலும் எழுதவும்.", "தேவைப்படும்போது மட்டுமே கையெழுத்து அல்லது விரல் ரேகை இடவும்."],
-    bankMissing: "எந்த வங்கி படிவம் வேண்டும்? SBI, Canara, Union அல்லது Grameena Bank?",
-    fatherName: "தந்தை / கணவர் பெயர்", photo: "புகைப்படம் ஒட்டவும்",
-    maleFemale: "ஆண் / பெண் / மற்றவர்", addressShort: "முழு முகவரி எழுதவும்",
-    encourage: "கவனமாக நிரப்பினால் வங்கியில் சிக்கல் இருக்காது."
-  }
 };
 
 const guidanceCopy = {
@@ -322,24 +395,24 @@ const guidanceCopy = {
     sampleName: "ರಾಮು",
     sampleAmountWords: "ಒಂದು ಸಾವಿರ ಮಾತ್ರ"
   },
-  ta: {
-    fields: "ஒவ்வொரு கட்டத்தையும் நிரப்புவது", compulsory: "கட்டாயம்",
-    mistakes: "பொதுவான தவறுகள்", example: "எளிய நிரப்பிய உதாரணம்",
-    warning: "வங்கி படிவம் மாறலாம். சமர்ப்பிக்கும் முன் வங்கி ஊழியரிடம் தற்போதைய படிவத்தை சரிபார்க்கவும்.",
-    ask: "ஏதேனும் விவரத்தை மீண்டும் விளக்க வேண்டுமா?",
-    fill: "உங்கள் விவரங்களுடன் நிரப்பிக் காட்டலாமா?",
-    commonMistakes: ["பென்சில் பயன்படுத்த வேண்டாம்.", "கணக்கு எண், பெயர், தொகையை தெளிவாக எழுதவும்.", "கையெழுத்திடும் முன் தொகையைச் சரிபார்க்கவும்.", "தவறு ஏற்பட்டால் ஒருமுறை கோடிட்டு அருகில் கையொப்பமிடவும்."],
-    sampleName: "ராமு",
-    sampleAmountWords: "ஆயிரம் மட்டும்"
-  }
 };
 
 export default function BankForms({ language }) {
   const t = translations[language] || translations.te;
   const g = guidanceCopy[language] || guidanceCopy.te;
-  const options = optionCopy[language] || optionCopy.te;
   const [bank, setBank] = useState("State Bank of India");
-  const [form, setForm] = useState("Deposit");
+  const [documentIndex, setDocumentIndex] = useState(0);
+  const bankDocuments = bankForms[bank];
+  const documents = bankDocuments.filter((document) => document.language === language);
+  const selectedDocument = documents[documentIndex];
+  const documentUrl = selectedDocument ? `/bank-forms/${encodeURIComponent(selectedDocument.file)}#toolbar=0` : null;
+  const formUi = localizedFormUi[language] || localizedFormUi.en;
+  const bankDisplayName = localizedBankNames[language]?.[bank] || bank;
+  const formDisplayName = selectedDocument
+    ? localizedFormTitles[language]?.[selectedDocument.type] || selectedDocument.title
+    : null;
+
+  useEffect(() => setDocumentIndex(0), [bank, language]);
 
   return (
     <div className="space-y-6">
@@ -351,23 +424,35 @@ export default function BankForms({ language }) {
       <div className="grid gap-4 rounded-2xl bg-slate-50 p-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-2 block text-sm font-bold text-slate-700">{t.bank}</span>
-          <select className="field-control" value={bank} onChange={(event) => setBank(event.target.value)}>
-            {banks.map((item) => (
-              <option key={item} value={item}>
-                {item === "Other public sector / RRB" ? options.otherBank : item}
-              </option>
-            ))}
+          <select className="field-control" value={bank} onChange={(event) => { setBank(event.target.value); setDocumentIndex(0); }}>
+            {banks.map((item) => <option key={item} value={item}>{localizedBankNames[language]?.[item] || item}</option>)}
           </select>
         </label>
         <label className="block">
           <span className="mb-2 block text-sm font-bold text-slate-700">{t.form}</span>
-          <select className="field-control" value={form} onChange={(event) => setForm(event.target.value)}>
-            {formTypes.map((item) => <option key={item} value={item}>{options.formNames[item]}</option>)}
+          <select className="field-control" disabled={!documents.length} value={selectedDocument ? documentIndex : ""} onChange={(event) => setDocumentIndex(Number(event.target.value))}>
+            {documents.length
+              ? documents.map((item, index) => <option key={item.file} value={index}>{localizedFormTitles[language]?.[item.type] || item.title}</option>)
+              : <option value="">{formUi.unavailable}</option>}
           </select>
         </label>
       </div>
 
-      <BankFormat bank={bank} form={form} formLabel={options.formNames[form]} labels={options} t={t} />
+      {selectedDocument ? (
+        <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <header className="flex flex-col gap-3 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <div>
+              <p className="text-sm font-semibold text-slate-500">{bankDisplayName}</p>
+              <h3 className="font-bold text-slate-900">{formDisplayName}</h3>
+            </div>
+          </header>
+          <iframe className="h-[70vh] min-h-[520px] w-full" title={`${bankDisplayName}: ${formDisplayName}`} src={documentUrl} />
+        </article>
+      ) : (
+        <p className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-slate-700" role="status">
+          {formUi.unavailable}
+        </p>
+      )}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm font-semibold text-slate-600">{t.languageOffer}</p>
@@ -408,12 +493,6 @@ export default function BankForms({ language }) {
         </div>
       </section>
 
-      <aside className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
-        <strong>{g.warning}</strong>
-        <p className="mt-2">{g.ask}</p>
-        <p>{g.fill}</p>
-        <p className="mt-2 font-bold text-emerald-800">{t.encourage}</p>
-      </aside>
     </div>
   );
 }
@@ -562,7 +641,7 @@ function BankFormat({ bank, form, formLabel, labels, t }) {
     }
   }
 
-  if (bank === "Andhra Pradesh Grameena Vikas Bank") {
+  if (bank === "Andhra Pradesh Grameena Bank") {
     return (
       <article className="bank-form mx-auto max-w-4xl border-2 border-green-700 bg-[#fffdf7] p-5">
         <header className="border-b-2 border-green-700 pb-3 text-center">

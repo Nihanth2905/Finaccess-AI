@@ -1,6 +1,6 @@
 import re
 import unicodedata
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
 from openai import OpenAI
 
@@ -14,6 +14,7 @@ class KnowledgeEntry(TypedDict):
     title: dict[LanguageCode, str]
     keywords: dict[LanguageCode, tuple[str, ...]]
     content: dict[LanguageCode, str]
+    source_url: NotRequired[str]
 
 
 # The fallback is intentionally limited to stable, general guidance. Current
@@ -162,6 +163,107 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
         },
     },
     {
+        "topic": "bank_services",
+        "title": {
+            "en": "Common bank account services",
+            "te": "సాధారణ బ్యాంకు ఖాతా సేవలు",
+            "kn": "ಸಾಮಾನ್ಯ ಬ್ಯಾಂಕ್ ಖಾತೆ ಸೇವೆಗಳು",
+        },
+        "keywords": {
+            "en": (
+                "check bank balance", "check account balance", "account balance", "mini statement",
+                "bank statement", "download bank statement", "update mobile number", "change registered mobile",
+                "update bank kyc", "update address in bank", "lost debit card", "block debit card",
+                "lost atm card", "unauthorized bank transaction", "bank account services",
+            ),
+            "te": (
+                "బ్యాంకు బ్యాలెన్స్", "ఖాతా బ్యాలెన్స్", "బ్యాంకు స్టేట్‌మెంట్", "మొబైల్ నంబర్ మార్చు",
+                "బ్యాంకు kyc అప్డేట్", "చిరునామా మార్చు", "డెబిట్ కార్డు పోయింది", "కార్డు బ్లాక్",
+            ),
+            "kn": (
+                "ಬ್ಯಾಂಕ್ ಬ್ಯಾಲೆನ್ಸ್", "ಖಾತೆ ಬ್ಯಾಲೆನ್ಸ್", "ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್ಮೆಂಟ್", "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಬದಲಿಸಿ",
+                "ಬ್ಯಾಂಕ್ kyc ನವೀಕರಿಸಿ", "ವಿಳಾಸ ಬದಲಿಸಿ", "ಡೆಬಿಟ್ ಕಾರ್ಡ್ ಕಳೆದುಹೋಯಿತು", "ಕಾರ್ಡ್ ಬ್ಲಾಕ್",
+            ),
+        },
+        "content": {
+            "en": (
+                "For common bank-account requests:\n"
+                "• Check balance or download a statement using your bank's official mobile app or net banking; a passbook, ATM, or branch may also provide these services.\n"
+                "• To change a registered mobile number/address or update KYC, use the bank's official app if supported or contact/visit the branch. The bank may require identity and address proof.\n"
+                "• If a debit card is lost or you see a transaction you did not make, block the card and report it immediately through the bank's official app, verified customer-care channel, or branch.\n"
+                "Never share your PIN, password, or OTP. Steps differ by bank; name your bank and the service for bank-specific guidance."
+            ),
+            "te": (
+                "సాధారణ బ్యాంకు ఖాతా అభ్యర్థనల కోసం:\n"
+                "• బ్యాలెన్స్ చూడటానికి లేదా స్టేట్‌మెంట్ డౌన్‌లోడ్ చేయడానికి మీ బ్యాంకు అధికారిక మొబైల్ యాప్/నెట్ బ్యాంకింగ్ ఉపయోగించండి; పాస్‌బుక్, ATM లేదా శాఖలో కూడా ఈ సేవలు ఉండవచ్చు.\n"
+                "• నమోదైన మొబైల్ నంబర్/చిరునామా మార్చడానికి లేదా KYC నవీకరించడానికి, సౌకర్యం ఉంటే అధికారిక యాప్ ఉపయోగించండి లేదా శాఖను సంప్రదించండి. గుర్తింపు, చిరునామా రుజువు అడగవచ్చు.\n"
+                "• డెబిట్ కార్డు పోయినా లేదా మీరు చేయని లావాదేవీ కనిపించినా, అధికారిక యాప్/ధృవీకరించిన కస్టమర్ కేర్/శాఖ ద్వారా వెంటనే కార్డును బ్లాక్ చేసి ఫిర్యాదు చేయండి.\n"
+                "PIN, పాస్‌వర్డ్ లేదా OTP ఎవరితోనూ పంచుకోకండి. విధానం బ్యాంకును బట్టి మారుతుంది; మీ బ్యాంకు పేరు, సేవను చెబితే మరింత నిర్దిష్టంగా సహాయం చేస్తాను."
+            ),
+            "kn": (
+                "ಸಾಮಾನ್ಯ ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿನಂತಿಗಳಿಗಾಗಿ:\n"
+                "• ಬ್ಯಾಲೆನ್ಸ್ ನೋಡಲು ಅಥವಾ ಸ್ಟೇಟ್ಮೆಂಟ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಬ್ಯಾಂಕಿನ ಅಧಿಕೃತ ಮೊಬೈಲ್ ಆಪ್/ನೆಟ್ ಬ್ಯಾಂಕಿಂಗ್ ಬಳಸಿ; ಪಾಸ್‌ಬುಕ್, ATM ಅಥವಾ ಶಾಖೆಯಲ್ಲಿಯೂ ಈ ಸೇವೆಗಳು ಇರಬಹುದು.\n"
+                "• ನೋಂದಾಯಿತ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ/ವಿಳಾಸ ಬದಲಿಸಲು ಅಥವಾ KYC ನವೀಕರಿಸಲು, ಲಭ್ಯವಿದ್ದರೆ ಅಧಿಕೃತ ಆಪ್ ಬಳಸಿ ಅಥವಾ ಶಾಖೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ. ಗುರುತು ಮತ್ತು ವಿಳಾಸದ ಪುರಾವೆ ಕೇಳಬಹುದು.\n"
+                "• ಡೆಬಿಟ್ ಕಾರ್ಡ್ ಕಳೆದುಹೋದರೆ ಅಥವಾ ನೀವು ಮಾಡದ ವ್ಯವಹಾರ ಕಂಡರೆ, ಅಧಿಕೃತ ಆಪ್/ಪರಿಶೀಲಿಸಿದ ಗ್ರಾಹಕ ಸೇವೆ/ಶಾಖೆಯ ಮೂಲಕ ತಕ್ಷಣ ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಮಾಡಿ ವರದಿ ಮಾಡಿ.\n"
+                "PIN, ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ OTP ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ. ಕ್ರಮಗಳು ಬ್ಯಾಂಕಿಗೆ ಅನುಗುಣವಾಗಿ ಬದಲಾಗುತ್ತವೆ; ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಮತ್ತು ಸೇವೆಯ ಹೆಸರನ್ನು ತಿಳಿಸಿದರೆ ನಿರ್ದಿಷ್ಟವಾಗಿ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ."
+            ),
+        },
+    },
+    {
+        "topic": "loan_documents_agriculture",
+        "source_url": "https://sbi.bank.in/web/agri-rural/agriculture-banking/crop-loan/kisan-credit-card",
+        "title": {
+            "en": "Agriculture and crop loan documents",
+            "te": "Agriculture and crop loan documents (Telugu)",
+            "kn": "Agriculture and crop loan documents (Kannada)",
+        },
+        "keywords": {
+            "en": (
+                "agriculture loan", "agricultural loan", "farm loan", "crop loan", "kcc",
+                "kisan credit card", "agriculture loan documents", "crop loan documents",
+                "documents for farmer loan", "documents for kcc",
+            ),
+            "te": (),
+            "kn": (),
+        },
+        "content": {
+            "en": (
+                "SBI agriculture/crop loan checklist (requirements depend on the facility):\n\n"
+                "KCC / CROP LOAN — SBI lists these documents:\n"
+                "• Application form.\n"
+                "• Two passport-size photographs.\n"
+                "• Proof of landholding certified by the revenue authorities.\n"
+                "• Cropping pattern: crops grown and acreage.\n"
+                "• Security documents if the loan limit is above the applicable SBI threshold (SBI currently states Rs. 2 lakh / Rs. 3 lakh, as applicable).\n"
+                "• Any other document required by the sanction.\n\n"
+                "AGRICULTURE TERM LOAN / IRRIGATION PROJECT — SBI additionally lists:\n"
+                "• Proof of agricultural land or cultivation.\n"
+                "• Any other document required for the specific project or stated in the sanction.\n\n"
+                "For tenant farmers, oral lessees, sharecroppers, joint applicants, or SHGs/JLGs, ask the branch what cultivation/tenancy and group papers it needs. Bring originals for verification. SBI's forms page provides individual, non-individual, co-applicant/guarantor, and beneficiary forms in several languages. These lists are SBI-specific and the branch may require additional papers for the particular loan."
+            ),
+            "te": (
+                "SBI agriculture/crop loan checklist (Telugu):\n\n"
+                "KCC / CROP LOAN — SBI lists:\n"
+                "• Completed application form.\n"
+                "• Two passport-size photographs.\n"
+                "• Revenue-authority-certified proof of landholding.\n"
+                "• Cropping pattern (crops and acreage).\n"
+                "• Security documents above the applicable loan limit and any other papers required in the sanction.\n\n"
+                "Agriculture term loan/irrigation project may also require proof of agricultural land or cultivation, plus documents specified for the project or in the sanction. Ask the SBI branch what cultivation, tenancy, group, or co-applicant papers apply to your case. SBI may ask for additional documents."
+            ),
+            "kn": (
+                "SBI agriculture/crop loan checklist (Kannada):\n\n"
+                "KCC / CROP LOAN — SBI lists:\n"
+                "• Completed application form.\n"
+                "• Two passport-size photographs.\n"
+                "• Revenue-authority-certified proof of landholding.\n"
+                "• Cropping pattern (crops and acreage).\n"
+                "• Security documents above the applicable loan limit and any other papers required in the sanction.\n\n"
+                "Agriculture term loan/irrigation project may also require proof of agricultural land or cultivation, plus documents specified for the project or in the sanction. Ask the SBI branch what cultivation, tenancy, group, or co-applicant papers apply to your case. SBI may ask for additional documents."
+            ),
+        },
+    },
+    {
         "topic": "loan_documents_education",
         "title": {
             "en": "Education loan documents",
@@ -239,6 +341,7 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
     },
     {
         "topic": "loan_documents_vehicle",
+        "source_url": "https://sbi.bank.in/webfiles/uploads/files/1327494947535_DOCUMENT_CHECK_LIST.pdf",
         "title": {
             "en": "Car or vehicle loan documents",
             "te": "కారు లేదా వాహన రుణ పత్రాలు",
@@ -261,13 +364,26 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
         },
         "content": {
             "en": (
-                "Common documents for a car or vehicle loan:\n"
-                "• ID and address proof.\n"
-                "• Proof of income (salary slips, or a recent tax return if self-employed).\n"
-                "• A recent bank statement.\n"
-                "• The dealer's written price quote for the vehicle.\n"
-                "• For a used vehicle, the bank may also ask for the seller's and vehicle's papers.\n\n"
-                "The list can vary by lender. Ask your bank for its current checklist."
+                "SBI car/auto loan checklist (submit the items that apply to your case):\n"
+                "ALL APPLICANTS\n"
+                "• Completed loan application; borrower and each co-borrower attach 2 photographs.\n"
+                "• Identity proof: PAN, passport, driving licence, or voter ID.\n"
+                "• Residence proof: recent telephone/electricity bill, property-tax receipt, passport, or voter ID.\n"
+                "• Bank statements for the last 6 months.\n"
+                "• Personal assets-and-liabilities statement in the bank's format.\n"
+                "• Vehicle pro-forma invoice/price quotation and booking receipt.\n\n"
+                "SALARIED APPLICANTS\n"
+                "• Latest salary slip and employer identity card.\n"
+                "• Form 16 or income-tax returns for the last 2 years.\n"
+                "• SBI's salary-authority letters, where applicable.\n\n"
+                "SELF-EMPLOYED / PROFESSIONAL APPLICANTS\n"
+                "• Income-tax returns/assessment orders for the last 2 years.\n"
+                "• Certified balance sheets and profit-and-loss accounts for the last 3 years.\n"
+                "• Business-address proof and business registration/trade-licence proof.\n"
+                "• Certificate of practice and Form 16A/TDS certificate, if applicable.\n\n"
+                "USED-CAR TAKEOVER FROM ANOTHER LENDER\n"
+                "• Existing sanction letter, loan account statement, RC and insurance copies, foreclosure letter, list of documents held by the current lender, and its NOC undertaking.\n\n"
+                "This is SBI's published sample checklist; SBI says the applicable list can be customized. Other banks may require different documents."
             ),
             "te": (
                 "కారు లేదా వాహన రుణానికి సాధారణంగా కావాల్సిన పత్రాలు:\n"
@@ -287,6 +403,7 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
                 "• ಹಳೆಯ ವಾಹನವಾದರೆ, ಮಾರಾಟಗಾರ ಮತ್ತು ವಾಹನದ ದಾಖಲೆಗಳನ್ನು ಬ್ಯಾಂಕ್ ಕೇಳಬಹುದು.\n\n"
                 "ಬ್ಯಾಂಕ್‌ಗೆ ಅನುಗುಣವಾಗಿ ಪಟ್ಟಿ ಬದಲಾಗಬಹುದು. ನಿಮ್ಮ ಬ್ಯಾಂಕ್‌ನಿಂದ ಇತ್ತೀಚಿನ ಪಟ್ಟಿಯನ್ನು ಕೇಳಿ."
             ),
+
         },
     },
     {
@@ -337,6 +454,7 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
     },
     {
         "topic": "loan_documents_home",
+        "source_url": "https://sbi.bank.in/documents/53471/263971/Home%2BLoan%2BApplication-English.pdf/f5d46151-9626-3aae-917e-499d1ce3d002?download=true&t=1767594853351&version=1.0",
         "title": {
             "en": "Home loan documents",
             "te": "గృహ రుణ పత్రాలు",
@@ -355,13 +473,13 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
         },
         "content": {
             "en": (
-                "Common documents for a home loan:\n"
-                "• ID and address proof.\n"
-                "• Proof of income (salary slips, or recent tax returns if self-employed).\n"
-                "• Recent bank statements.\n"
-                "• Papers for the house or land, such as the sale agreement and ownership papers.\n"
-                "• If applying with someone else, their ID and income proof too.\n\n"
-                "The bank checks the property papers and may ask for more. Get its current checklist."
+                "SBI home-loan preparation checklist (the exact property list depends on the purchase/construction type):\n"
+                "• Completed SBI home-loan application and the bank's personal, employment/income, property/loan, and declaration forms. Separate applicant details are required for co-applicants/guarantors where applicable.\n"
+                "• Applicant and co-applicant photographs, PAN, and identity/address KYC documents (for example, Aadhaar, passport, voter ID, or driving licence).\n"
+                "• Income and employment details for every applicant whose income is used: salary/income proof for salaried applicants; business/profession and financial-income proof for self-employed applicants.\n"
+                "• Property papers relevant to the transaction: sale deed/agreement, approved plan/drawings, allotment or builder/society papers and NOC where applicable, cost estimate/valuation for construction, and land-conversion/tax papers if applicable.\n"
+                "• Co-applicant/guarantor KYC and income papers when they are part of the application.\n\n"
+                "SBI's current application form directs applicants to submit its accompanying Document Checklist. Treat the items above as a preparation list, not a universal final checklist: property type, applicant type, and branch/legal review can add documents."
             ),
             "te": (
                 "గృహ రుణానికి సాధారణంగా కావాల్సిన పత్రాలు:\n"
@@ -381,10 +499,12 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
                 "• ಮತ್ತೊಬ್ಬರೊಂದಿಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿದರೆ, ಅವರ ಗುರುತು ಮತ್ತು ಆದಾಯದ ಪುರಾವೆಯೂ ಬೇಕು.\n\n"
                 "ಬ್ಯಾಂಕ್ ಆಸ್ತಿ ದಾಖಲೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಇನ್ನಷ್ಟು ಕೇಳಬಹುದು. ಇತ್ತೀಚಿನ ಪಟ್ಟಿಯನ್ನು ಪಡೆಯಿರಿ."
             ),
+
         },
     },
     {
         "topic": "loan_documents_business",
+        "source_url": "https://sbi.bank.in/web/faq-s/faqs-on-commercial-loan",
         "title": {
             "en": "Business loan documents",
             "te": "వ్యాపార రుణ పత్రాలు",
@@ -407,13 +527,22 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
         },
         "content": {
             "en": (
-                "Common documents for a business loan:\n"
-                "• ID and address proof.\n"
-                "• Recent bank statements and proof of business income, such as sales records "
-                "or a tax return.\n"
-                "• Business registration or GST papers, if the business has them.\n"
-                "• A short note explaining what the loan is for.\n"
-                "• Property papers only if offering property as security."
+                "SBI commercial/business loan checklist:\n"
+                "COMMON DOCUMENTS\n"
+                "• Completed loan application.\n"
+                "• Identity proof (Aadhaar, voter ID, passport, driving licence, or PAN) and residence proof for the proprietor/partners/directors.\n"
+                "• Proof of business address.\n"
+                "• Business constitution papers: partnership deed, or company Memorandum and Articles of Association; other entity papers as applicable.\n"
+                "• Promoters'/guarantors' assets-and-liabilities statement with latest income-tax returns.\n\n"
+                "ADDITIONAL PAPERS, AS APPLICABLE TO THE BUSINESS AND FACILITY\n"
+                "• Udyam/MSME registration and required licences/approvals, GST/VAT registration, or pollution-control approval.\n"
+                "• Firm/company balance sheets (SBI's FAQ refers to the last 3 years) and projected balance sheets: next 2 years for working-capital limits, or for the term-loan period.\n"
+                "• Company incorporation certificate and CIN/DIN details, or the relevant ownership/constitution documents.\n"
+                "• Business profile, management/key-person details, and associate/group-company information and financials where relevant.\n"
+                "• Bank-account and existing-loan/limit details; existing lenders' sanction letters and terms if applicable.\n"
+                "• Lease agreement for rented premises; title/lease deeds for property offered as primary or collateral security.\n"
+                "• For a term loan, a project report with proposed purchase, suppliers, cost, capacity, sales, and projected financials.\n\n"
+                "SBI says the checklist is indicative and can vary with the loan, business activity, and branch review. Other banks may ask for different documents."
             ),
             "te": (
                 "వ్యాపార రుణానికి సాధారణంగా కావాల్సిన పత్రాలు:\n"
@@ -433,6 +562,7 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
                 "• ಸಾಲ ಏಕೆ ಬೇಕು ಎಂಬುದರ ಚಿಕ್ಕ ವಿವರಣೆ.\n"
                 "• ಆಸ್ತಿಯನ್ನು ಭದ್ರತೆಯಾಗಿ ನೀಡಿದರೆ ಮಾತ್ರ ಆಸ್ತಿ ದಾಖಲೆಗಳು."
             ),
+
         },
     },
     {
@@ -486,7 +616,7 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
             "kn": "ಸುರಕ್ಷಿತವಾಗಿ ಸಾಲ ಪಡೆಯುವುದು",
         },
         "keywords": {
-            "en": ("loan", "borrow", "repayment", "repay", "key fact statement", "lender"),
+        "en": ("borrow", "repayment", "repay", "key fact statement", "lender"),
             "te": ("రుణం", "అప్పు", "తిరిగి చెల్లింపు", "చెల్లింపు", "బ్యాంకు"),
             "kn": ("ಸಾಲ", "ಸಾಲ ಪಡೆಯ", "ಮರುಪಾವತಿ", "ಪಾವತಿ", "ಬ್ಯಾಂಕ್"),
         },
@@ -529,6 +659,10 @@ NO_MATCH_ANSWER: dict[LanguageCode, str] = {
         "గురించి అడగండి. అవసరాలు బ్యాంకును బట్టి మారుతాయి; ప్రస్తుత జాబితాను మీ బ్యాంకుతో "
         "నిర్ధారించండి."
     ),
+    "hi": (
+        "मैं इस प्रश्न के लिए विश्वसनीय बैंकिंग संदर्भ नहीं ढूँढ़ पाया। कृपया बैंकिंग से जुड़ा प्रश्न पूछें, "
+        "और बैंक-विशिष्ट जानकारी की पुष्टि संबंधित बैंक से करें।"
+    ),
     "kn": (
         "ಶಿಕ್ಷಣ, ಕಾರು ಅಥವಾ ವಾಹನ, ಚಿನ್ನ, ಮನೆ, ವ್ಯವಹಾರ ಮತ್ತು ವೈಯಕ್ತಿಕ ಸಾಲಗಳ ಸಾಮಾನ್ಯ "
         "ದಾಖಲೆಗಳ ಪಟ್ಟಿ, ಬೆಳೆ ಸಾಲ, ಸಾಲದ ಶುಲ್ಕಗಳು ಮತ್ತು ಸುರಕ್ಷಿತ ಸಾಲದ ಬಗ್ಗೆ ಸಹಾಯ ಮಾಡಬಹುದು. "
@@ -539,6 +673,7 @@ NO_MATCH_ANSWER: dict[LanguageCode, str] = {
 
 DISCLAIMER: dict[LanguageCode, str] = {
     "en": "General guidance only. Rates, eligibility, and required documents vary; confirm current details with your bank or an official government source.",
+    "hi": "यह सामान्य जानकारी है। ब्याज दरें, पात्रता और आवश्यक दस्तावेज़ बदल सकते हैं; वर्तमान जानकारी अपने बैंक या आधिकारिक सरकारी स्रोत से पुष्टि करें।",
     "te": "ఇది సాధారణ మార్గదర్శకం మాత్రమే. వడ్డీ, అర్హత, అవసరమైన పత్రాలు మారవచ్చు; ప్రస్తుత వివరాలను మీ బ్యాంకు లేదా అధికారిక ప్రభుత్వ వనరుతో నిర్ధారించండి.",
     "kn": "ಇದು ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನ ಮಾತ್ರ. ಬಡ್ಡಿ, ಅರ್ಹತೆ ಮತ್ತು ಅಗತ್ಯ ದಾಖಲೆಗಳು ಬದಲಾಗಬಹುದು; ಪ್ರಸ್ತುತ ವಿವರಗಳನ್ನು ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಅಥವಾ ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಮೂಲದಿಂದ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
 }
@@ -560,7 +695,7 @@ def _keywords_for_language(
     entry: KnowledgeEntry,
     language: LanguageCode,
 ) -> tuple[str, ...]:
-    language_keywords = entry["keywords"][language]
+    language_keywords = entry["keywords"].get(language, ())
     if language == "en":
         return language_keywords
     return language_keywords + entry["keywords"]["en"]
@@ -578,6 +713,11 @@ def retrieve_references(question: str, language: LanguageCode, limit: int = 2) -
         "paper",
         "papers",
         "paperwork",
+        "required",
+        "requirement",
+        "need",
+        "checklist",
+        "submit",
         "పత్రాలు",
         "పత్రం",
         "డాక్యుమెంట్లు",
@@ -640,11 +780,18 @@ def fallback_answer(
     """Return a direct, no-network answer in the selected UI language."""
     matched = references if references is not None else retrieve_references(request.question, request.language)
     if not matched:
-        return NO_MATCH_ANSWER[request.language], []
+        return NO_MATCH_ANSWER.get(request.language, NO_MATCH_ANSWER["en"]), []
 
-    answer = "\n\n".join(entry["content"][request.language] for entry in matched)
-    titles = [entry["title"][request.language] for entry in matched]
-    return answer, titles
+    answer = "\n\n".join(
+        entry["content"].get(request.language, entry["content"]["en"])
+        for entry in matched
+    )
+    sources = [
+        f"{entry['title'].get(request.language, entry['title']['en'])}|||{entry['source_url']}"
+        if entry.get("source_url") else entry["title"].get(request.language, entry["title"]["en"])
+        for entry in matched
+    ]
+    return answer, sources
 
 
 def _llm_is_configured() -> bool:
@@ -654,17 +801,34 @@ def _llm_is_configured() -> bool:
     return bool(settings.llm_api_key)
 
 
-def generate_answer(request: GuideRequest) -> tuple[str, list[str]]:
-    """Use multilingual retrieval; answer from local knowledge if no LLM is configured."""
-    references = retrieve_references(request.question, request.language)
-    if references and all(
-        entry["topic"].startswith("loan_documents_") for entry in references
-    ):
-        return fallback_answer(request, references)
+class GuideNotConfiguredError(RuntimeError):
+    """Raised when no model is configured and no reviewed answer can cover a query."""
 
+
+def _redact_secrets(text: str) -> str:
+    """Avoid forwarding obvious PIN/OTP/CVV values to a configured model."""
+    return re.sub(
+        r"(?i)\b(otp|one[- ]time password|upi\s*pin|atm\s*pin|pin|cvv|cvc|security code)"
+        r"(\s*(?:is|:|=)\s*|\s+)[0-9][0-9\s-]{2,7}",
+        r"\1\2[redacted]",
+        text,
+    )
+
+
+def generate_answer(request: GuideRequest) -> tuple[str, list[str]]:
+    """Generate a contextual answer, grounded in relevant local references when available."""
+    retrieval_question = " ".join(
+        [turn.question for turn in request.history[-3:]] + [request.question]
+    )
+    references = retrieve_references(retrieval_question, request.language)
     settings = get_settings()
     if not _llm_is_configured():
-        return fallback_answer(request, references)
+        if references and not request.history and request.language == "en":
+            return fallback_answer(request, references)
+        raise GuideNotConfiguredError(
+            "The Guide's AI service is not configured. Set LLM_API_KEY in backend/.env "
+            "or configure an OpenAI-compatible LLM_BASE_URL, then restart the backend."
+        )
 
     client_options: dict[str, str | float | int] = {
         "api_key": settings.llm_api_key or "local",
@@ -678,12 +842,23 @@ def generate_answer(request: GuideRequest) -> tuple[str, list[str]]:
     client = OpenAI(**client_options)
 
     context = "\n\n".join(
-        f"{entry['title'][request.language]}: {entry['content'][request.language]}"
+        f"{entry['title'].get(request.language, entry['title']['en'])}: "
+        f"{entry['content'].get(request.language, entry['content']['en'])}"
+        + (f"\nOfficial source: {entry['source_url']}" if entry.get("source_url") else "")
         for entry in references
     )
-    if not context:
-        # Do not let an external model invent an answer outside the reviewed corpus.
-        return fallback_answer(request, references)
+
+    history_messages: list[dict[str, str]] = []
+    for turn in request.history[-6:]:
+        history_messages.extend((
+            {"role": "user", "content": _redact_secrets(turn.question)},
+            {"role": "assistant", "content": _redact_secrets(turn.answer)},
+        ))
+    reference_context = context or (
+        "No verified bank-specific reference matched this question. Give only stable, "
+        "general banking education and clearly direct the user to the bank or official "
+        "government source for current or institution-specific facts."
+    )
 
     completion = client.chat.completions.create(
         model=settings.llm_model,
@@ -692,19 +867,32 @@ def generate_answer(request: GuideRequest) -> tuple[str, list[str]]:
                 "role": "system",
                 "content": (
                     "You are a careful financial information guide. Reply only in "
-                    f"{language_name(request.language)} using simple language. Answer "
-                    "only from the reference material below; do not invent rates, "
-                    "eligibility, scheme rules, or document requirements. Say when "
-                    "details depend on the lender and recommend checking with an "
-                    "official bank or government source.\n\n"
-                    f"Reference material:\n{context}"
+                    f"{language_name(request.language)} using simple, beginner-friendly language. "
+                    "Answer the user's actual banking question directly. Give numbered steps "
+                    "when they ask how to do something. Use the conversation history only to "
+                    "resolve follow-up references. If the question is not about banking, "
+                    "politely say this Guide only handles banking questions. Never ask for "
+                    "or repeat an ATM PIN, UPI PIN, CVV, password, or OTP. Do not invent or "
+                    "guess bank-specific rates, fees, eligibility, scheme rules, or policies. "
+                    "Only state such details when they are explicitly supported by a relevant "
+                    "official reference below; otherwise say you cannot verify them and tell "
+                    "the user to check with the relevant bank or official government source. "
+                    "For general banking explanations, answer accurately without pretending "
+                    "they are a particular bank's policy. Do not add unrelated generic advice.\n\n"
+                    f"Relevant reference material:\n{reference_context}"
                 ),
             },
-            {"role": "user", "content": request.question},
+            *history_messages,
+            {"role": "user", "content": _redact_secrets(request.question)},
         ],
         temperature=0.2,
     )
     answer = completion.choices[0].message.content
     if not answer or not answer.strip():
         raise RuntimeError("The configured language model returned an empty answer.")
-    return answer.strip(), [entry["title"][request.language] for entry in references]
+    sources = [
+        f"{entry['title'].get(request.language, entry['title']['en'])}|||{entry['source_url']}"
+        if entry.get("source_url") else entry["title"].get(request.language, entry["title"]["en"])
+        for entry in references
+    ]
+    return answer.strip(), sources

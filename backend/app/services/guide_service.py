@@ -1,25 +1,30 @@
 import logging
 
+from fastapi import HTTPException
 from openai import OpenAIError
 
-from app.core.rag_engine import DISCLAIMER, fallback_answer, generate_answer
+from app.core.rag_engine import DISCLAIMER, GuideNotConfiguredError, generate_answer
 from app.models.schemas import GuideRequest, GuideResponse
 
 logger = logging.getLogger(__name__)
 
 
 def answer_question(request: GuideRequest) -> GuideResponse:
-    """Return a retrieved answer, falling back to the local multilingual knowledge base."""
+    """Return a model-generated answer grounded in retrieved references when available."""
     try:
         answer, sources = generate_answer(request)
+    except GuideNotConfiguredError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     except (OpenAIError, RuntimeError) as exc:
-        # A provider outage should not disable the basic Guide demo.
-        logger.warning("Guide LLM unavailable; using local answer (%s).", type(exc).__name__)
-        answer, sources = fallback_answer(request)
+        logger.exception("Guide AI provider request failed.")
+        raise HTTPException(
+            status_code=503,
+            detail="The Guide could not reach its AI provider. Please try again shortly.",
+        ) from exc
 
     return GuideResponse(
         answer=answer,
         language=request.language,
         sources=sources,
-        disclaimer=DISCLAIMER[request.language],
+        disclaimer=DISCLAIMER.get(request.language, DISCLAIMER["en"]),
     )

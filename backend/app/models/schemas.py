@@ -2,14 +2,20 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-LanguageCode = Literal["en", "te", "kn"]
+LanguageCode = Literal["en", "hi", "kn", "te"]
 RiskLevel = Literal["low", "caution", "high"]
 NameConsistency = Literal["match", "mismatch", "not_enough_data"]
+
+
+class GuideTurn(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+    answer: str = Field(min_length=1, max_length=6000)
 
 
 class GuideRequest(BaseModel):
     question: str = Field(min_length=3, max_length=4000)
     language: LanguageCode = "en"
+    history: list[GuideTurn] = Field(default_factory=list, max_length=8)
 
 
 class GuideResponse(BaseModel):

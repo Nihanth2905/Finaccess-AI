@@ -83,5 +83,5 @@ async def compare_statements(
 
     return StatementComparisonResponse(
         statements=statement_results,
-        disclaimer=DISCLAIMER[language],
+        disclaimer=DISCLAIMER.get(language, DISCLAIMER["en"]),
     )

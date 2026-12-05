@@ -24,7 +24,7 @@ export default function Dashboard() {
       <header className="border-b border-white/10 bg-brand-900 text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-lg font-black text-brand-900 shadow-sm">FA</span>
+            <img alt="" aria-hidden="true" className="h-11 w-11 rounded-2xl shadow-sm" src="/finaccess-logo.svg" />
             <div>
               <p className="text-lg font-extrabold tracking-tight sm:text-xl">FinAccess AI</p>
               <p className="text-xs text-emerald-100 sm:text-sm">{text.brandTagline}</p>
@@ -81,7 +81,9 @@ export default function Dashboard() {
           id="active-service-panel"
           role="tabpanel"
         >
-          {activeModule === "guide" && <Guide language={language} />}
+          <div hidden={activeModule !== "guide"}>
+            <Guide language={language} />
+          </div>
           {activeModule === "forms" && <BankForms language={language} />}
           {activeModule === "protect" && <Protect language={language} />}
         </section>

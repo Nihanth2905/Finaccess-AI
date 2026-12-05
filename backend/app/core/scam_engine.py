@@ -212,6 +212,7 @@ def extract_qr_contents(image_path: str | Path) -> list[str]:
             # OpenCV loaded and found no code; pyzbar is an optional decoder.
             logger.info("Optional pyzbar decoder unavailable (%s).", type(exc).__name__)
             return []
-        raise RuntimeError(
-            "QR decoding is unavailable. Install OpenCV or the pyzbar system library."
-        ) from exc
+        # QR decoding is optional. Let the image-analysis service continue to OCR
+        # so an ordinary screenshot can still be checked without QR dependencies.
+        logger.warning("QR decoding is unavailable (%s); continuing with OCR only.", type(exc).__name__)
+        return []
