@@ -1,45 +1,63 @@
+import { getCopy } from "./copy";
+
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(/\/$/, "");
 
-async function request(path, options) {
+async function request(path, options, language = "en") {
+  const text = getCopy(language);
   let response;
   try {
     response = await fetch(`${API_BASE_URL}${path}`, options);
   } catch {
-    throw new Error("Cannot reach the FinAccess API. Check that the backend is running at http://localhost:8000.");
+    throw new Error(text.apiUnavailable);
   }
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     const detail = payload.detail;
+    const detailText = typeof detail === "string" ? detail : "";
+    if (response.status === 503) {
+      if (path === "/api/guide/ask") {
+        throw new Error(/not configured/i.test(detailText) ? text.guideNotConfigured : text.guideProviderUnavailable);
+      }
+      throw new Error(path.startsWith("/api/protect") ? text.protectServiceError : text.serviceError);
+    }
+    if (response.status >= 500) throw new Error(text.serviceError);
+    if (response.status === 413) throw new Error(text.tooLarge);
+    if (path === "/api/protect/analyze-image" && response.status === 415) {
+      throw new Error(text.unsupportedImageType);
+    }
+    if (path === "/api/protect/analyze-image" && response.status === 422) {
+      throw new Error(text.unreadableImage);
+    }
     const message = typeof detail === "string"
       ? detail
       : Array.isArray(detail)
         ? detail.map((item) => item.msg).filter(Boolean).join(" ")
-        : "The service could not complete your request.";
+        : text.serviceError;
     throw new Error(message);
   }
   return payload;
 }
 
-export function askGuide(question, language) {
+export function askGuide(question, language, history = []) {
   return request("/api/guide/ask", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question, language })
-  });
+    body: JSON.stringify({ question, language, history })
+  }, language);
 }
 
 export function checkDocuments(files, language = "en") {
   const formData = new FormData();
   files.forEach((file) => formData.append("files", file));
   formData.append("language", language);
-  return request("/api/check/documents", { method: "POST", body: formData });
+  return request("/api/check/documents", { method: "POST", body: formData }, language);
 }
 
 export function compareStatements(files, language = "en") {
   const formData = new FormData();
   files.forEach((file) => formData.append("files", file));
   formData.append("language", language);
-  return request("/api/check/statements", { method: "POST", body: formData });
+  return request("/api/check/statements", { method: "POST", body: formData }, language);
 }
 
 export function analyzeMessage(message, urls, language) {
@@ -47,7 +65,7 @@ export function analyzeMessage(message, urls, language) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ message, urls, language })
-  });
+  }, language);
 }
 
 export function analyzeProtectionImage(file, language) {
@@ -57,5 +75,5 @@ export function analyzeProtectionImage(file, language) {
   return request("/api/protect/analyze-image", {
     method: "POST",
     body: formData
-  });
+  }, language);
 }

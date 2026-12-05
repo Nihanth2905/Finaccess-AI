@@ -23,6 +23,7 @@ export default function Protect({ language }) {
   const [image, setImage] = useState(null);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
+  const [errorKey, setErrorKey] = useState("");
   const [loading, setLoading] = useState(false);
   const requestId = useRef(0);
   const lastSubmission = useRef(null);
@@ -30,6 +31,7 @@ export default function Protect({ language }) {
   const runAnalysis = useCallback(async (submission, responseLanguage) => {
     const currentRequestId = ++requestId.current;
     setError("");
+    setErrorKey("");
     setResult(null);
     setLoading(true);
     try {
@@ -68,6 +70,7 @@ export default function Protect({ language }) {
     lastSubmission.current = null;
     setResult(null);
     setError("");
+    setErrorKey("");
     setLoading(false);
   }
 
@@ -76,11 +79,11 @@ export default function Protect({ language }) {
     resetResult();
 
     if (mode === "url" && !urlText.trim()) {
-      setError(text.urlRequired);
+      setErrorKey("urlRequired");
       return;
     }
     if (mode === "image" && !image) {
-      setError(text.imageRequired);
+      setErrorKey("imageRequired");
       return;
     }
 
@@ -175,10 +178,10 @@ export default function Protect({ language }) {
                 const nextImage = event.target.files?.[0] || null;
                 resetResult();
                 if (nextImage && !ACCEPTED_IMAGE_TYPES.has(nextImage.type) && !ACCEPTED_IMAGE_EXTENSIONS.test(nextImage.name)) {
-                  setError(text.invalidFileType);
+                  setErrorKey("unsupportedImageType");
                   setImage(null);
                 } else if (nextImage && nextImage.size > MAX_IMAGE_BYTES) {
-                  setError(text.tooLarge);
+                  setErrorKey("tooLarge");
                   setImage(null);
                 } else {
                   setImage(nextImage);
@@ -198,7 +201,11 @@ export default function Protect({ language }) {
         </button>
       </form>
 
-      {error && <AlertCard title={text.protectErrorTitle} tone="danger">{error}</AlertCard>}
+      {(error || errorKey) && (
+        <AlertCard title={text.protectErrorTitle} tone="danger">
+          {errorKey ? text[errorKey] : error}
+        </AlertCard>
+      )}
       {result && (
         <AlertCard title={presentation.title} tone={presentation.tone}>
           {result.signals?.length > 0 && (

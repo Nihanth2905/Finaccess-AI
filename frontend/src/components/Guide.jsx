@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import AlertCard from "./AlertCard";
 import { askGuide } from "../services/api";
@@ -29,22 +29,48 @@ function ReferenceList({ answer, label }) {
 export default function Guide({ language }) {
   const text = getCopy(language);
   const responseLanguage = ["en", "hi", "kn", "te"].includes(language) ? language : "en";
-  const privacyGuidance = {
-    en: "Never enter your PIN, UPI PIN, CVV, password, or OTP. Avoid sharing account numbers.",
-    hi: "अपना PIN, UPI PIN, CVV, पासवर्ड या OTP कभी न लिखें। खाता संख्या साझा करने से बचें।",
-    kn: "ನಿಮ್ಮ PIN, UPI PIN, CVV, ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ OTP ನಮೂದಿಸಬೇಡಿ. ಖಾತೆ ಸಂಖ್ಯೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.",
-    te: "మీ PIN, UPI PIN, CVV, పాస్‌వర్డ్ లేదా OTP ఎప్పుడూ నమోదు చేయవద్దు. ఖాతా సంఖ్యను పంచుకోవద్దు.",
-  }[responseLanguage];
-  const aiPrivacyNotice = {
-    en: "Your question and recent conversation are sent to the AI provider configured by the site owner.",
-    hi: "आपका प्रश्न और हाल की बातचीत साइट के AI प्रदाता को भेजी जाती है।",
-    kn: "ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಮತ್ತು ಇತ್ತೀಚಿನ ಸಂಭಾಷಣೆಯನ್ನು ಸೈಟ್ ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ AI ಸೇವೆಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
-    te: "మీ ప్రశ్న మరియు ఇటీవలి సంభాషణను సైట్ కాన్ఫిగర్ చేసిన AI సేవకు పంపుతాము.",
-  }[responseLanguage];
   const [question, setQuestion] = useState("");
   const [conversation, setConversation] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const requestId = useRef(0);
+  const currentLanguage = useRef(language);
+  const conversationRef = useRef(conversation);
+  conversationRef.current = conversation;
+
+  useEffect(() => {
+    if (currentLanguage.current === language) return;
+    currentLanguage.current = language;
+    setError("");
+
+    const previousConversation = conversationRef.current;
+    if (!previousConversation.length) return;
+
+    const currentRequestId = ++requestId.current;
+    setConversation([]);
+    setLoading(true);
+
+    async function refreshAnswers() {
+      const refreshedConversation = [];
+      try {
+        for (const turn of previousConversation) {
+          const answer = await askGuide(turn.question, responseLanguage);
+          if (requestId.current !== currentRequestId) return;
+          refreshedConversation.push({ question: turn.question, answer });
+          setConversation([...refreshedConversation]);
+        }
+      } catch (requestError) {
+        if (requestId.current === currentRequestId) {
+          setConversation(refreshedConversation);
+          setError(requestError.message);
+        }
+      } finally {
+        if (requestId.current === currentRequestId) setLoading(false);
+      }
+    }
+
+    void refreshAnswers();
+  }, [language, responseLanguage]);
 
   async function submit(event) {
     event.preventDefault();
@@ -53,24 +79,29 @@ export default function Guide({ language }) {
 
     setError("");
     setLoading(true);
+    const currentRequestId = ++requestId.current;
     try {
       const history = conversation.slice(-6).map(({ question: previousQuestion, answer }) => ({
         question: previousQuestion,
         answer: answer.answer,
       }));
       const answer = await askGuide(questionText, responseLanguage, history);
-      setConversation((previous) => [...previous, { question: questionText, answer }].slice(-8));
+      if (requestId.current === currentRequestId) {
+        setConversation((previous) => [...previous, { question: questionText, answer }].slice(-8));
+      }
     } catch (requestError) {
-      setError(requestError.message);
+      if (requestId.current === currentRequestId) setError(requestError.message);
     } finally {
-      setLoading(false);
+      if (requestId.current === currentRequestId) setLoading(false);
     }
   }
 
   function clearConversation() {
+    requestId.current += 1;
     setConversation([]);
     setError("");
     setQuestion("");
+    setLoading(false);
   }
 
   return (
@@ -101,8 +132,8 @@ export default function Guide({ language }) {
           </button>
           <div className="space-y-1 text-sm text-slate-500">
             <p>{text.privacyNote}</p>
-            <p>{privacyGuidance}</p>
-            <p>{aiPrivacyNotice}</p>
+            <p>{text.privacyGuidance}</p>
+            <p>{text.aiPrivacyNotice}</p>
           </div>
         </div>
         {loading && (
@@ -115,14 +146,14 @@ export default function Guide({ language }) {
       {conversation.length > 0 && (
         <div className="flex justify-end">
           <button className="text-sm font-semibold text-brand-800 underline disabled:opacity-50" disabled={loading} onClick={clearConversation} type="button">
-            Clear conversation
+            {text.clearConversation}
           </button>
         </div>
       )}
 
       {error && <AlertCard title={text.guideErrorTitle} tone="danger">{error}</AlertCard>}
       <div className="space-y-4" aria-live="polite">
-        {conversation.map((turn, index) => (
+        {conversation.slice(-1).map((turn, index) => (
           <AlertCard key={`${index}-${turn.question}`} title={text.answerTitle} tone="info">
             <p className="mb-2 text-sm font-semibold text-slate-700">{turn.question}</p>
             <p className="whitespace-pre-line text-base">{turn.answer.answer}</p>

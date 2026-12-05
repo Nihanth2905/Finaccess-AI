@@ -3,8 +3,8 @@ import ServicePage from "./ServicePage";
 
 export default function Loan() {
   return (
-    <ServicePage title="Loan application" description="Get plain-language help with common loan questions and documents.">
-      <Guide language="en" />
+    <ServicePage titleKey="loanPageTitle" descriptionKey="loanPageDescription">
+      {(language) => <Guide language={language} />}
     </ServicePage>
   );
 }

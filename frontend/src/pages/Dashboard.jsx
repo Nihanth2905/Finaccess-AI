@@ -20,7 +20,7 @@ export default function Dashboard() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f5f8f6]">
+    <main className="min-h-screen bg-[#f5f8f6]" lang={language}>
       <header className="border-b border-white/10 bg-brand-900 text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">

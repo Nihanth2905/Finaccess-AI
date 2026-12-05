@@ -211,7 +211,6 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
     },
     {
         "topic": "loan_documents_agriculture",
-        "source_url": "https://sbi.bank.in/web/agri-rural/agriculture-banking/crop-loan/kisan-credit-card",
         "title": {
             "en": "Agriculture and crop loan documents",
             "te": "Agriculture and crop loan documents (Telugu)",
@@ -228,38 +227,33 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
         },
         "content": {
             "en": (
-                "SBI agriculture/crop loan checklist (requirements depend on the facility):\n\n"
-                "KCC / CROP LOAN — SBI lists these documents:\n"
-                "• Application form.\n"
-                "• Two passport-size photographs.\n"
-                "• Proof of landholding certified by the revenue authorities.\n"
-                "• Cropping pattern: crops grown and acreage.\n"
-                "• Security documents if the loan limit is above the applicable SBI threshold (SBI currently states Rs. 2 lakh / Rs. 3 lakh, as applicable).\n"
-                "• Any other document required by the sanction.\n\n"
-                "AGRICULTURE TERM LOAN / IRRIGATION PROJECT — SBI additionally lists:\n"
-                "• Proof of agricultural land or cultivation.\n"
-                "• Any other document required for the specific project or stated in the sanction.\n\n"
-                "For tenant farmers, oral lessees, sharecroppers, joint applicants, or SHGs/JLGs, ask the branch what cultivation/tenancy and group papers it needs. Bring originals for verification. SBI's forms page provides individual, non-individual, co-applicant/guarantor, and beneficiary forms in several languages. These lists are SBI-specific and the branch may require additional papers for the particular loan."
+                "• Completed agriculture/crop loan application.\n"
+                "• Applicant identity and address proof and recent passport-size photographs.\n"
+                "• Land ownership, lease, or cultivation proof, as applicable.\n"
+                "• Crop details, acreage, and the requested loan purpose/amount.\n"
+                "• Recent bank statements and income or repayment-capacity documents, if requested.\n"
+                "• For equipment, irrigation, or other term loans: supplier quotation, project cost estimate, and land/site documents, as applicable.\n"
+                "• Co-applicant, group, or collateral documents, if applicable."
             ),
             "te": (
-                "SBI agriculture/crop loan checklist (Telugu):\n\n"
-                "KCC / CROP LOAN — SBI lists:\n"
+                "వ్యవసాయ / పంట రుణానికి అవసరమయ్యే పత్రాలు:\n\n"
+                "KCC / పంట రుణం:\n"
                 "• Completed application form.\n"
                 "• Two passport-size photographs.\n"
                 "• Revenue-authority-certified proof of landholding.\n"
                 "• Cropping pattern (crops and acreage).\n"
-                "• Security documents above the applicable loan limit and any other papers required in the sanction.\n\n"
-                "Agriculture term loan/irrigation project may also require proof of agricultural land or cultivation, plus documents specified for the project or in the sanction. Ask the SBI branch what cultivation, tenancy, group, or co-applicant papers apply to your case. SBI may ask for additional documents."
+                "• Security/collateral papers and other lender-required documents, if applicable.\n\n"
+                "వ్యవసాయ పరికరాలు లేదా నీటిపారుదల రుణానికి ప్రాజెక్టు ఖర్చు అంచనా, సరఫరాదారు కోట్, భూమి లేదా సాగు రుజువు కూడా అవసరం కావచ్చు. సహదరఖాస్తుదారు లేదా సమూహం ఉంటే వారి పత్రాలను జతచేయండి."
             ),
             "kn": (
-                "SBI agriculture/crop loan checklist (Kannada):\n\n"
-                "KCC / CROP LOAN — SBI lists:\n"
+                "ಕೃಷಿ / ಬೆಳೆ ಸಾಲಕ್ಕೆ ಬೇಕಾಗುವ ದಾಖಲೆಗಳು:\n\n"
+                "KCC / ಬೆಳೆ ಸಾಲ:\n"
                 "• Completed application form.\n"
                 "• Two passport-size photographs.\n"
                 "• Revenue-authority-certified proof of landholding.\n"
                 "• Cropping pattern (crops and acreage).\n"
-                "• Security documents above the applicable loan limit and any other papers required in the sanction.\n\n"
-                "Agriculture term loan/irrigation project may also require proof of agricultural land or cultivation, plus documents specified for the project or in the sanction. Ask the SBI branch what cultivation, tenancy, group, or co-applicant papers apply to your case. SBI may ask for additional documents."
+                "• Security/collateral papers and other lender-required documents, if applicable.\n\n"
+                "ಕೃಷಿ ಉಪಕರಣ ಅಥವಾ ನೀರಾವರಿ ಸಾಲಕ್ಕೆ ಯೋಜನಾ ವೆಚ್ಚದ ಅಂದಾಜು, ಪೂರೈಕೆದಾರರ ಬೆಲೆಪಟ್ಟಿ ಮತ್ತು ಭೂಮಿ ಅಥವಾ ಕೃಷಿ ಪುರಾವೆಯೂ ಬೇಕಾಗಬಹುದು. ಸಹ-ಅರ್ಜಿದಾರರು ಅಥವಾ ಗುಂಪು ಇದ್ದರೆ ಅವರ ದಾಖಲೆಗಳನ್ನು ಸೇರಿಸಿ."
             ),
         },
     },
@@ -267,6 +261,7 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
         "topic": "loan_documents_education",
         "title": {
             "en": "Education loan documents",
+            "hi": "शिक्षा ऋण के दस्तावेज़",
             "te": "విద్యా రుణానికి అవసరమయ్యే పత్రాలు",
             "kn": "ಶಿಕ್ಷಣ ಸಾಲಕ್ಕೆ ಬೇಕಾಗುವ ದಾಖಲೆಗಳು",
         },
@@ -287,6 +282,21 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
                 "documents for education",
                 "documents for student loan",
                 "documents for study loan",
+                "documents required for education loan",
+                "required documents for education loan",
+                "educational loan documents required",
+                "education loan required documents",
+                "education loan checklist",
+                "study loan documents",
+                "eduction loan documents",
+                "eductional loan",
+                "eductional loan documents",
+            ),
+            "hi": (
+                "शिक्षा ऋण",
+                "शिक्षा लोन",
+                "पढ़ाई का ऋण",
+                "शिक्षा ऋण के दस्तावेज",
             ),
             "te": (
                 "విద్యా రుణం",
@@ -309,13 +319,28 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
         },
         "content": {
             "en": (
-                "Common documents for an education loan:\n"
-                "• Student: ID and address proof, college admission letter, course fee list, "
-                "and latest marksheets.\n"
-                "• Parent or guardian applying with the student: ID and address proof, proof "
-                "of income (such as salary slips or a tax return), and a recent bank statement.\n"
-                "• Property papers only if the bank asks for security.\n\n"
-                "This is a simple starting list. Ask your bank for its current checklist."
+                "STUDENT\n"
+                "• Completed education-loan application and recent passport-size photographs.\n"
+                "• Identity and address proof.\n"
+                "• Previous examination marksheets and entrance-exam results, if applicable.\n"
+                "• College/university admission or offer letter.\n"
+                "• Course fee structure and estimated study expenses.\n"
+                "• Scholarship letter and passport for study abroad, if applicable.\n\n"
+                "PARENT / CO-APPLICANT, IF REQUIRED\n"
+                "• Identity and address proof.\n"
+                "• Income proof: salary slips/Form 16 for salaried applicants, or recent tax returns "
+                "and business-income records for self-employed applicants.\n"
+                "• Recent bank statements.\n"
+                "• Guarantor or collateral papers, only if required for the application."
+            ),
+            "hi": (
+                "शिक्षा ऋण के लिए आम तौर पर ये दस्तावेज़ माँगे जा सकते हैं:\n"
+                "• विद्यार्थी: पहचान और पते का प्रमाण, कॉलेज का प्रवेश पत्र, कोर्स की फीस सूची "
+                "और हाल की अंकसूची।\n"
+                "• विद्यार्थी के साथ आवेदन करने वाले माता-पिता या अभिभावक: पहचान और पते का "
+                "प्रमाण, आय का प्रमाण (जैसे वेतन पर्ची या टैक्स रिटर्न) और हाल का बैंक विवरण।\n"
+                "• संपत्ति के कागज़ केवल तब, जब बैंक सुरक्षा के लिए माँगे।\n\n"
+                "यह शुरुआत के लिए एक सरल सूची है। अपने बैंक से मौजूदा दस्तावेज़ों की सूची पूछें।"
             ),
             "te": (
                 "విద్యా రుణానికి సాధారణంగా కావాల్సిన పత్రాలు:\n"
@@ -341,7 +366,6 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
     },
     {
         "topic": "loan_documents_vehicle",
-        "source_url": "https://sbi.bank.in/webfiles/uploads/files/1327494947535_DOCUMENT_CHECK_LIST.pdf",
         "title": {
             "en": "Car or vehicle loan documents",
             "te": "కారు లేదా వాహన రుణ పత్రాలు",
@@ -364,26 +388,15 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
         },
         "content": {
             "en": (
-                "SBI car/auto loan checklist (submit the items that apply to your case):\n"
-                "ALL APPLICANTS\n"
-                "• Completed loan application; borrower and each co-borrower attach 2 photographs.\n"
-                "• Identity proof: PAN, passport, driving licence, or voter ID.\n"
-                "• Residence proof: recent telephone/electricity bill, property-tax receipt, passport, or voter ID.\n"
-                "• Bank statements for the last 6 months.\n"
-                "• Personal assets-and-liabilities statement in the bank's format.\n"
-                "• Vehicle pro-forma invoice/price quotation and booking receipt.\n\n"
-                "SALARIED APPLICANTS\n"
-                "• Latest salary slip and employer identity card.\n"
-                "• Form 16 or income-tax returns for the last 2 years.\n"
-                "• SBI's salary-authority letters, where applicable.\n\n"
-                "SELF-EMPLOYED / PROFESSIONAL APPLICANTS\n"
-                "• Income-tax returns/assessment orders for the last 2 years.\n"
-                "• Certified balance sheets and profit-and-loss accounts for the last 3 years.\n"
-                "• Business-address proof and business registration/trade-licence proof.\n"
-                "• Certificate of practice and Form 16A/TDS certificate, if applicable.\n\n"
-                "USED-CAR TAKEOVER FROM ANOTHER LENDER\n"
-                "• Existing sanction letter, loan account statement, RC and insurance copies, foreclosure letter, list of documents held by the current lender, and its NOC undertaking.\n\n"
-                "This is SBI's published sample checklist; SBI says the applicable list can be customized. Other banks may require different documents."
+                "• Completed car/vehicle loan application and recent passport-size photographs.\n"
+                "• Applicant identity and address proof.\n"
+                "• Income proof: recent salary slips/Form 16 for salaried applicants, or tax returns "
+                "and business-income records for self-employed applicants.\n"
+                "• Recent bank statements.\n"
+                "• Vehicle dealer quotation/pro-forma invoice and booking receipt.\n"
+                "• For a used vehicle: registration certificate, insurance, seller/ownership "
+                "documents, and loan-closure/NOC papers if financed previously.\n"
+                "• Co-applicant documents, if applicable."
             ),
             "te": (
                 "కారు లేదా వాహన రుణానికి సాధారణంగా కావాల్సిన పత్రాలు:\n"
@@ -430,11 +443,11 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
         },
         "content": {
             "en": (
-                "Common documents for a gold loan:\n"
-                "• ID and address proof.\n"
-                "• The gold you want to pledge, so the bank can check it.\n"
-                "• Bank account details for receiving the loan.\n\n"
-                "The lender may ask for something else. Check its current list before visiting."
+                "• Completed gold loan application.\n"
+                "• Applicant identity and address proof and recent passport-size photographs.\n"
+                "• Gold ornaments or other eligible gold items to be appraised and pledged.\n"
+                "• Bank account details for loan disbursement.\n"
+                "• Co-applicant or collateral documents, if applicable."
             ),
             "te": (
                 "బంగారు రుణానికి సాధారణంగా కావాల్సిన పత్రాలు:\n"
@@ -454,7 +467,6 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
     },
     {
         "topic": "loan_documents_home",
-        "source_url": "https://sbi.bank.in/documents/53471/263971/Home%2BLoan%2BApplication-English.pdf/f5d46151-9626-3aae-917e-499d1ce3d002?download=true&t=1767594853351&version=1.0",
         "title": {
             "en": "Home loan documents",
             "te": "గృహ రుణ పత్రాలు",
@@ -473,13 +485,16 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
         },
         "content": {
             "en": (
-                "SBI home-loan preparation checklist (the exact property list depends on the purchase/construction type):\n"
-                "• Completed SBI home-loan application and the bank's personal, employment/income, property/loan, and declaration forms. Separate applicant details are required for co-applicants/guarantors where applicable.\n"
-                "• Applicant and co-applicant photographs, PAN, and identity/address KYC documents (for example, Aadhaar, passport, voter ID, or driving licence).\n"
-                "• Income and employment details for every applicant whose income is used: salary/income proof for salaried applicants; business/profession and financial-income proof for self-employed applicants.\n"
-                "• Property papers relevant to the transaction: sale deed/agreement, approved plan/drawings, allotment or builder/society papers and NOC where applicable, cost estimate/valuation for construction, and land-conversion/tax papers if applicable.\n"
-                "• Co-applicant/guarantor KYC and income papers when they are part of the application.\n\n"
-                "SBI's current application form directs applicants to submit its accompanying Document Checklist. Treat the items above as a preparation list, not a universal final checklist: property type, applicant type, and branch/legal review can add documents."
+                "• Completed home-loan application and recent passport-size photographs.\n"
+                "• Applicant and co-applicant identity/address proof and PAN.\n"
+                "• Income proof for each applicant whose income is used: salary slips/Form 16 for "
+                "salaried applicants, or recent tax returns and business-income records for "
+                "self-employed applicants.\n"
+                "• Recent bank statements.\n"
+                "• Property papers for the transaction: sale agreement/deed, allotment or builder "
+                "papers, approved plan, and property title/ownership documents.\n"
+                "• Construction/renovation estimate or contractor quotation, where applicable.\n"
+                "• Co-applicant or guarantor identity and income documents, if applicable."
             ),
             "te": (
                 "గృహ రుణానికి సాధారణంగా కావాల్సిన పత్రాలు:\n"
@@ -644,14 +659,219 @@ KNOWLEDGE_BASE: tuple[KnowledgeEntry, ...] = (
             ),
         },
     },
+    {
+        "topic": "kyc",
+        "title": {"en": "KYC basics", "hi": "KYC", "kn": "KYC", "te": "KYC"},
+        "keywords": {
+            "en": ("kyc", "know your customer", "update kyc", "kyc update", "kyc meaning", "kyc documents", "re kyc"),
+            "hi": ("kyc", "केवाईसी", "पहचान सत्यापन"),
+            "kn": ("kyc", "ಕೆವೈಸಿ", "ಗುರುತು ಪರಿಶೀಲನೆ"),
+            "te": ("kyc", "కేవైసీ", "గుర్తింపు ధృవీకరణ"),
+        },
+        "content": {
+            "en": "KYC means Know Your Customer: a bank checks identity and address details to open or maintain an account. To update it, contact your bank through its official app, website, branch, or verified service channel. Ask which current documents it accepts; requirements depend on the account and situation. Never share an OTP, PIN, CVV, or password with anyone claiming to help with KYC.",
+            "hi": "KYC का अर्थ Know Your Customer है। बैंक खाता खोलने या चालू रखने के लिए आपकी पहचान और पते की जाँच करता है। अपडेट के लिए बैंक के आधिकारिक ऐप, वेबसाइट या शाखा से संपर्क करें और स्वीकार्य दस्तावेज़ पूछें। OTP, PIN, CVV या पासवर्ड किसी को न बताएं।",
+            "kn": "KYC ಎಂದರೆ Know Your Customer. ಖಾತೆ ತೆರೆಯಲು ಅಥವಾ ಮುಂದುವರಿಸಲು ಬ್ಯಾಂಕ್ ನಿಮ್ಮ ಗುರುತು ಮತ್ತು ವಿಳಾಸವನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ. ನವೀಕರಿಸಲು ಬ್ಯಾಂಕಿನ ಅಧಿಕೃತ ಆ್ಯಪ್, ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಶಾಖೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ; ಯಾವ ದಾಖಲೆಗಳು ಸ್ವೀಕಾರಾರ್ಹವೆಂದು ಕೇಳಿ. OTP, PIN, CVV ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.",
+            "te": "KYC అంటే Know Your Customer. ఖాతా తెరవడానికి లేదా కొనసాగించడానికి బ్యాంక్ మీ గుర్తింపు, చిరునామాను పరిశీలిస్తుంది. నవీకరణ కోసం బ్యాంక్ అధికారిక యాప్, వెబ్‌సైట్ లేదా శాఖను సంప్రదించి అంగీకరించే పత్రాలను అడగండి. OTP, PIN, CVV లేదా పాస్‌వర్డ్‌ను ఎవరికీ చెప్పవద్దు.",
+        },
+        "source_url": "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/KYC09062025.pdf",
+    },
+    {
+        "topic": "digital_transfers",
+        "title": {"en": "UPI, NEFT, RTGS and IMPS", "hi": "डिजिटल धन हस्तांतरण", "kn": "ಡಿಜಿಟಲ್ ಹಣ ವರ್ಗಾವಣೆ", "te": "డిజిటల్ డబ్బు బదిలీ"},
+        "keywords": {
+            "en": ("upi", "neft", "rtgs", "imps", "money transfer", "fund transfer", "send money", "bank transfer", "payment transfer"),
+            "hi": ("upi", "neft", "rtgs", "imps", "पैसे भेजें", "धन हस्तांतरण"),
+            "kn": ("upi", "neft", "rtgs", "imps", "ಹಣ ಕಳುಹಿಸಿ", "ಹಣ ವರ್ಗಾವಣೆ"),
+            "te": ("upi", "neft", "rtgs", "imps", "డబ్బు పంపండి", "డబ్బు బదిలీ"),
+        },
+        "content": {
+            "en": "UPI is convenient for everyday payments using a UPI ID or QR code; IMPS is an instant bank transfer; NEFT transfers are processed in batches; RTGS settles each transfer individually and is generally used for larger transfers. Availability, limits, and fees can depend on your bank and current rules. Before confirming, check the recipient name and amount. Never enter a UPI PIN to receive money or share it with anyone.",
+            "hi": "UPI रोज़मर्रा के भुगतान के लिए UPI ID या QR का उपयोग करता है; IMPS तुरंत बैंक हस्तांतरण है; NEFT बैच में हस्तांतरण करता है; RTGS हर हस्तांतरण का अलग निपटान करता है और आम तौर पर बड़ी राशि के लिए होता है। सीमा और शुल्क बैंक के अनुसार बदल सकते हैं। पुष्टि से पहले नाम और राशि जाँचें। पैसे प्राप्त करने के लिए UPI PIN न डालें और किसी से साझा न करें।",
+            "kn": "UPI ದೈನಂದಿನ ಪಾವತಿಗೆ UPI ID ಅಥವಾ QR ಬಳಸುತ್ತದೆ; IMPS ತಕ್ಷಣದ ಬ್ಯಾಂಕ್ ವರ್ಗಾವಣೆ; NEFT ಬ್ಯಾಚ್‌ಗಳಲ್ಲಿ ವರ್ಗಾಯಿಸುತ್ತದೆ; RTGS ಪ್ರತಿ ವರ್ಗಾವಣೆಯನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಪಾವತಿಸುತ್ತದೆ ಮತ್ತು ಸಾಮಾನ್ಯವಾಗಿ ದೊಡ್ಡ ಮೊತ್ತಕ್ಕೆ ಬಳಸಲಾಗುತ್ತದೆ. ಮಿತಿ ಮತ್ತು ಶುಲ್ಕ ಬ್ಯಾಂಕ್‌ನಂತೆ ಬದಲಾಗಬಹುದು. ದೃಢೀಕರಿಸುವ ಮೊದಲು ಹೆಸರು ಮತ್ತು ಮೊತ್ತ ಪರಿಶೀಲಿಸಿ. ಹಣ ಪಡೆಯಲು UPI PIN ನಮೂದಿಸಬೇಡಿ ಅಥವಾ ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.",
+            "te": "UPI రోజువారీ చెల్లింపులకు UPI ID లేదా QR ఉపయోగిస్తుంది; IMPS తక్షణ బ్యాంక్ బదిలీ; NEFT బ్యాచ్‌లలో బదిలీ చేస్తుంది; RTGS ప్రతి బదిలీని విడిగా సెటిల్ చేస్తుంది, సాధారణంగా పెద్ద మొత్తాలకు ఉపయోగిస్తారు. పరిమితులు, రుసుములు బ్యాంకును బట్టి మారవచ్చు. నిర్ధారించే ముందు పేరు, మొత్తాన్ని తనిఖీ చేయండి. డబ్బు అందుకోవడానికి UPI PIN నమోదు చేయకండి; ఎవరితోనూ పంచుకోకండి.",
+        },
+        "source_url": "https://www.rbi.org.in/scripts/FAQDisplay.aspx?Id=60",
+    },
+    {
+        "topic": "deposits",
+        "title": {"en": "Savings, fixed and recurring deposits", "hi": "बचत और सावधि जमा", "kn": "ಉಳಿತಾಯ ಮತ್ತು ಠೇವಣಿ", "te": "పొదుపు మరియు డిపాజిట్లు"},
+        "keywords": {
+            "en": ("savings account", "fixed deposit", "fd", "term deposit", "recurring deposit", "rd", "deposit", "maturity", "premature withdrawal"),
+            "hi": ("बचत खाता", "फिक्स्ड डिपॉजिट", "सावधि जमा", "आरडी", "जमा"),
+            "kn": ("ಉಳಿತಾಯ ಖಾತೆ", "ಸ್ಥಿರ ಠೇವಣಿ", "ಮರುಕಳಿಸುವ ಠೇವಣಿ", "ಠೇವಣಿ"),
+            "te": ("పొదుపు ఖాతా", "ఫిక్స్‌డ్ డిపాజిట్", "రికరింగ్ డిపాజిట్", "డిపాజిట్"),
+        },
+        "content": {
+            "en": "A savings account keeps money accessible for regular use. A fixed or term deposit keeps a lump sum for an agreed period. A recurring deposit lets you save a set amount regularly for a period. Before opening a deposit, check the current rate, term, interest payout, tax treatment, and any penalty or rate change for early closure with the bank. Rates and conditions vary by bank and date.",
+            "hi": "बचत खाता रोज़मर्रा के उपयोग के लिए पैसा उपलब्ध रखता है। सावधि जमा में एकमुश्त राशि तय अवधि के लिए रखी जाती है। आवर्ती जमा में आप नियमित रूप से तय राशि बचाते हैं। खोलने से पहले बैंक से मौजूदा ब्याज दर, अवधि, ब्याज भुगतान, कर और समय से पहले बंद करने की शर्तें पूछें। दरें और शर्तें बैंक तथा तारीख के अनुसार बदलती हैं।",
+            "kn": "ಉಳಿತಾಯ ಖಾತೆಯಲ್ಲಿ ಹಣವನ್ನು ದೈನಂದಿನ ಬಳಕೆಗೆ ಇಡಬಹುದು. ಸ್ಥಿರ ಠೇವಣಿಯಲ್ಲಿ ಒಟ್ಟು ಮೊತ್ತವನ್ನು ನಿಗದಿತ ಅವಧಿಗೆ ಇಡಲಾಗುತ್ತದೆ. ಮರುಕಳಿಸುವ ಠೇವಣಿಯಲ್ಲಿ ನಿಯಮಿತವಾಗಿ ನಿಗದಿತ ಮೊತ್ತ ಉಳಿಸಲಾಗುತ್ತದೆ. ತೆರೆಯುವ ಮೊದಲು ಪ್ರಸ್ತುತ ಬಡ್ಡಿದರ, ಅವಧಿ, ಬಡ್ಡಿ ಪಾವತಿ, ತೆರಿಗೆ ಮತ್ತು ಮುಂಚಿತವಾಗಿ ಮುಚ್ಚುವ ದಂಡವನ್ನು ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ. ದರ ಮತ್ತು ಷರತ್ತುಗಳು ಬದಲಾಗುತ್ತವೆ.",
+            "te": "పొదుపు ఖాతాలో రోజువారీ అవసరాలకు డబ్బు అందుబాటులో ఉంటుంది. ఫిక్స్‌డ్/టర్మ్ డిపాజిట్‌లో ఒకేసారి మొత్తాన్ని నిర్ణీత కాలానికి ఉంచుతారు. రికరింగ్ డిపాజిట్‌లో క్రమం తప్పకుండా నిర్ణీత మొత్తాన్ని పొదుపు చేస్తారు. ప్రారంభించే ముందు ప్రస్తుత వడ్డీ రేటు, కాలం, వడ్డీ చెల్లింపు, పన్ను, ముందుగా మూసివేత జరిమానాను బ్యాంకులో తెలుసుకోండి. రేట్లు, షరతులు మారుతాయి.",
+        },
+    },
+    {
+        "topic": "government_schemes",
+        "title": {"en": "Government banking schemes", "hi": "सरकारी बैंकिंग योजनाएँ", "kn": "ಸರ್ಕಾರಿ ಬ್ಯಾಂಕಿಂಗ್ ಯೋಜನೆಗಳು", "te": "ప్రభుత్వ బ్యాంకింగ్ పథకాలు"},
+        "keywords": {
+            "en": ("government scheme", "government schemes", "pmjdy", "jan dhan", "pmjjby", "pmsby", "atal pension", "apy", "mudra", "pm mudra", "jan samarth", "scheme benefit"),
+            "hi": ("सरकारी योजना", "जन धन", "प्रधानमंत्री जन धन", "मुद्रा योजना", "अटल पेंशन", "बीमा योजना"),
+            "kn": ("ಸರ್ಕಾರಿ ಯೋಜನೆ", "ಜನಧನ್", "ಮುದ್ರಾ ಯೋಜನೆ", "ಅಟಲ್ ಪಿಂಚಣಿ"),
+            "te": ("ప్రభుత్వ పథకం", "జన్ ధన్", "ముద్రా పథకం", "అటల్ పెన్షన్"),
+        },
+        "content": {
+            "en": "Examples of government-linked banking and social-security programmes include PM Jan Dhan Yojana (financial inclusion accounts), PMJJBY and PMSBY (insurance programmes), Atal Pension Yojana (pension), and MUDRA (credit support for eligible micro businesses). Their eligibility, benefits, premiums, and application rules differ and can change. Tell me the scheme name for a focused explanation, then verify current details on the official government portal or at an authorised bank.",
+            "hi": "सरकार से जुड़ी बैंकिंग और सामाजिक सुरक्षा योजनाओं में PM जन धन (वित्तीय समावेशन खाते), PMJJBY और PMSBY (बीमा), अटल पेंशन योजना (पेंशन) और MUDRA (पात्र छोटे व्यवसायों के लिए ऋण सहायता) शामिल हैं। पात्रता, लाभ, प्रीमियम और आवेदन नियम अलग-अलग हैं और बदल सकते हैं। योजना का नाम बताएं; वर्तमान जानकारी आधिकारिक सरकारी पोर्टल या अधिकृत बैंक से सत्यापित करें।",
+            "kn": "ಸರ್ಕಾರಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಬ್ಯಾಂಕಿಂಗ್ ಮತ್ತು ಸಾಮಾಜಿಕ ಭದ್ರತಾ ಯೋಜನೆಗಳಲ್ಲಿ PM ಜನಧನ್ (ಹಣಕಾಸು ಒಳಗೊಳ್ಳುವಿಕೆ ಖಾತೆ), PMJJBY ಮತ್ತು PMSBY (ವಿಮೆ), ಅಟಲ್ ಪಿಂಚಣಿ (ಪಿಂಚಣಿ), MUDRA (ಅರ್ಹ ಸಣ್ಣ ಉದ್ಯಮಗಳಿಗೆ ಸಾಲ ನೆರವು) ಸೇರಿವೆ. ಅರ್ಹತೆ, ಪ್ರಯೋಜನ, ಪ್ರೀಮಿಯಂ ಮತ್ತು ಅರ್ಜಿ ನಿಯಮಗಳು ಬದಲಾಗಬಹುದು. ಯೋಜನೆಯ ಹೆಸರನ್ನು ತಿಳಿಸಿ; ಪ್ರಸ್ತುತ ವಿವರಗಳನ್ನು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ತಾಣ ಅಥವಾ ಅಧಿಕೃತ ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",
+            "te": "ప్రభుత్వానికి సంబంధించిన బ్యాంకింగ్, సామాజిక భద్రత పథకాలలో PM జన్ ధన్ (ఆర్థిక చేర్పు ఖాతాలు), PMJJBY, PMSBY (బీమా), అటల్ పెన్షన్ (పెన్షన్), MUDRA (అర్హ చిన్న వ్యాపారాలకు రుణ సహాయం) ఉన్నాయి. అర్హత, ప్రయోజనాలు, ప్రీమియం, దరఖాస్తు నియమాలు మారవచ్చు. పథకం పేరు చెప్పండి; ప్రస్తుత వివరాలను అధికారిక ప్రభుత్వ పోర్టల్ లేదా అధీకృత బ్యాంకులో తనిఖీ చేయండి.",
+        },
+        "source_url": "https://financialservices.gov.in/schemes-and-services",
+    },
+    {
+        "topic": "loan_terms",
+        "title": {"en": "EMI, APR and loan terms", "hi": "EMI और ऋण की शर्तें", "kn": "EMI ಮತ್ತು ಸಾಲದ ನಿಯಮಗಳು", "te": "EMI మరియు రుణ నిబంధనలు"},
+        "keywords": {
+            "en": ("emi meaning", "what is emi", "emi", "apr", "annual percentage rate", "key fact statement", "kfs", "principal", "floating rate", "fixed rate", "loan tenure", "loan terms", "prepayment"),
+            "hi": ("ईएमआई", "ऋण की शर्तें", "ब्याज दर", "मूलधन", "किस्त"),
+            "kn": ("ಇಎಂಐ", "ಸಾಲದ ನಿಯಮಗಳು", "ಬಡ್ಡಿದರ", "ಅಸಲು"),
+            "te": ("ఈఎంఐ", "రుణ నిబంధనలు", "వడ్డీ రేటు", "అసలు"),
+        },
+        "content": {
+            "en": "EMI is a regular loan instalment that usually includes both principal (the amount borrowed) and interest. A longer repayment period often lowers each instalment but can increase total interest. Before agreeing, compare the annual percentage rate (APR), all fees, instalment schedule, total repayment, rate-change rules, and early-repayment terms in the lender’s Key Facts Statement (KFS). Exact terms depend on the lender and loan.",
+            "hi": "EMI ऋण की नियमित किस्त है, जिसमें आम तौर पर मूलधन और ब्याज दोनों शामिल होते हैं। लंबी अवधि से किस्त कम हो सकती है, लेकिन कुल ब्याज बढ़ सकता है। सहमति से पहले ऋणदाता के KFS में APR, सभी शुल्क, किस्त का समय, कुल भुगतान, दर बदलने के नियम और समय से पहले भुगतान की शर्तें तुलना करें। शर्तें ऋणदाता और ऋण पर निर्भर हैं।",
+            "kn": "EMI ಎಂದರೆ ನಿಯಮಿತ ಸಾಲದ ಕಂತು; ಅದರಲ್ಲಿ ಸಾಮಾನ್ಯವಾಗಿ ಅಸಲು ಮತ್ತು ಬಡ್ಡಿ ಎರಡೂ ಇರುತ್ತವೆ. ದೀರ್ಘ ಮರುಪಾವತಿ ಅವಧಿಯು ಕಂತನ್ನು ಕಡಿಮೆ ಮಾಡಬಹುದು, ಆದರೆ ಒಟ್ಟು ಬಡ್ಡಿಯನ್ನು ಹೆಚ್ಚಿಸಬಹುದು. ಒಪ್ಪುವ ಮೊದಲು ಸಾಲದ KFS‌ನಲ್ಲಿ APR, ಎಲ್ಲಾ ಶುಲ್ಕ, ಕಂತಿನ ವೇಳಾಪಟ್ಟಿ, ಒಟ್ಟು ಮರುಪಾವತಿ, ಬಡ್ಡಿದರ ಬದಲಾವಣೆ ಮತ್ತು ಮುಂಚಿತ ಪಾವತಿ ನಿಯಮಗಳನ್ನು ಹೋಲಿಸಿ. ಷರತ್ತುಗಳು ಸಾಲದಾತ ಮತ್ತು ಸಾಲದ ಮೇಲೆ ಅವಲಂಬಿತ.",
+            "te": "EMI అనేది క్రమమైన రుణ వాయిదా; సాధారణంగా అసలు, వడ్డీ రెండూ ఉంటాయి. ఎక్కువ కాలం తీసుకుంటే వాయిదా తగ్గవచ్చు, కానీ మొత్తం వడ్డీ పెరగవచ్చు. అంగీకరించే ముందు రుణదాత KFSలో APR, అన్ని రుసుములు, వాయిదా షెడ్యూల్, మొత్తం చెల్లింపు, రేటు మార్పు, ముందస్తు చెల్లింపు నిబంధనలను పోల్చండి. ఖచ్చితమైన షరతులు రుణదాత, రుణంపై ఆధారపడతాయి.",
+        },
+        "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12663",
+    },
+    {
+        "topic": "bank_complaints",
+        "title": {"en": "Bank complaints and disputed transfers", "hi": "बैंक शिकायत और विवादित लेनदेन", "kn": "ಬ್ಯಾಂಕ್ ದೂರು ಮತ್ತು ವಿವಾದಿತ ವರ್ಗಾವಣೆ", "te": "బ్యాంక్ ఫిర్యాదు మరియు వివాదిత బదిలీ"},
+        "keywords": {
+            "en": ("bank complaint", "complain to bank", "bank grievance", "ombudsman", "failed transaction", "wrong transfer", "upi fraud", "report fraud", "unauthorized transaction", "dispute transaction"),
+            "hi": ("बैंक शिकायत", "गलत लेनदेन", "धोखाधड़ी", "शिकायत दर्ज"),
+            "kn": ("ಬ್ಯಾಂಕ್ ದೂರು", "ತಪ್ಪು ವರ್ಗಾವಣೆ", "ವಂಚನೆ", "ದೂರು ದಾಖಲಿಸಿ"),
+            "te": ("బ్యాంక్ ఫిర్యాదు", "తప్పు బదిలీ", "మోసం", "ఫిర్యాదు"),
+        },
+        "content": {
+            "en": "For a failed, incorrect, or unauthorised transaction, contact your bank promptly using the number in its official app, card, or website. Keep the transaction reference, date, amount, and complaint number; never share OTP, PIN, CVV, or password. If the bank does not resolve the complaint within the applicable time, check the current RBI Complaint Management System/Ombudsman process. For suspected fraud, report it to your bank immediately and use India’s official cybercrime reporting channel.",
+            "hi": "असफल, गलत या अनधिकृत लेनदेन के लिए बैंक के आधिकारिक ऐप, कार्ड या वेबसाइट पर दिए नंबर से तुरंत संपर्क करें। संदर्भ संख्या, तारीख, राशि और शिकायत संख्या रखें; OTP, PIN, CVV या पासवर्ड साझा न करें। समाधान न मिलने पर RBI की वर्तमान शिकायत/ओम्बड्समैन प्रक्रिया देखें। धोखाधड़ी का संदेह हो तो बैंक को तुरंत बताएं और भारत के आधिकारिक साइबर अपराध चैनल पर रिपोर्ट करें।",
+            "kn": "ವಿಫಲ, ತಪ್ಪಾದ ಅಥವಾ ಅನಧಿಕೃತ ವಹಿವಾಟಿಗೆ ಬ್ಯಾಂಕಿನ ಅಧಿಕೃತ ಆ್ಯಪ್, ಕಾರ್ಡ್ ಅಥವಾ ವೆಬ್‌ಸೈಟ್‌ನ ಸಂಖ್ಯೆಯನ್ನು ಬಳಸಿ ತಕ್ಷಣ ಸಂಪರ್ಕಿಸಿ. ವಹಿವಾಟಿನ ಉಲ್ಲೇಖ, ದಿನಾಂಕ, ಮೊತ್ತ ಮತ್ತು ದೂರು ಸಂಖ್ಯೆಯನ್ನು ಉಳಿಸಿ; OTP, PIN, CVV ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ. ಪರಿಹಾರವಾಗದಿದ್ದರೆ RBIಯ ಪ್ರಸ್ತುತ ದೂರು/ಒಂಬುಡ್ಸ್‌ಮನ್ ವಿಧಾನ ಪರಿಶೀಲಿಸಿ. ವಂಚನೆ ಶಂಕೆಯಿದ್ದರೆ ತಕ್ಷಣ ಬ್ಯಾಂಕ್‌ಗೆ ತಿಳಿಸಿ ಮತ್ತು ಅಧಿಕೃತ ಸೈಬರ್ ಅಪರಾಧ ಚಾನೆಲ್‌ನಲ್ಲಿ ವರದಿ ಮಾಡಿ.",
+            "te": "విఫలమైన, తప్పు లేదా అనధికార లావాదేవీకి బ్యాంక్ అధికారిక యాప్, కార్డ్ లేదా వెబ్‌సైట్‌లోని నంబర్ ద్వారా వెంటనే సంప్రదించండి. లావాదేవీ సూచన సంఖ్య, తేదీ, మొత్తం, ఫిర్యాదు సంఖ్యను భద్రపరచండి; OTP, PIN, CVV లేదా పాస్‌వర్డ్ పంచుకోకండి. పరిష్కారం కాకపోతే RBI ప్రస్తుత ఫిర్యాదు/ఓంబుడ్స్‌మన్ విధానాన్ని చూడండి. మోసం అనుమానం ఉంటే వెంటనే బ్యాంకుకు తెలియజేసి అధికారిక సైబర్ నేర ఛానెల్‌లో నివేదించండి.",
+        },
+        "source_url": "https://cms.rbi.org.in/",
+    },
+    {
+        "topic": "banking_terms",
+        "title": {"en": "Common banking terms", "hi": "आम बैंकिंग शब्द", "kn": "ಸಾಮಾನ್ಯ ಬ್ಯಾಂಕಿಂಗ್ ಪದಗಳು", "te": "సాధారణ బ్యాంకింగ్ పదాలు"},
+        "keywords": {
+            "en": ("ifsc", "micr", "banking term", "banking terms", "debit meaning", "credit meaning", "nominee meaning", "minimum balance", "overdraft meaning", "passbook", "bank statement", "available balance", "lien meaning"),
+            "hi": ("आईएफएससी", "बैंकिंग शब्द", "नामांकित व्यक्ति", "न्यूनतम बैलेंस", "ओवरड्राफ्ट"),
+            "kn": ("ಐಎಫ್‌ಎಸ್‌ಸಿ", "ಬ್ಯಾಂಕಿಂಗ್ ಪದಗಳು", "ನಾಮಿನಿ", "ಕನಿಷ್ಠ ಬಾಕಿ", "ಓವರ್‌ಡ್ರಾಫ್ಟ್"),
+            "te": ("ఐఎఫ్ఎస్సీ", "బ్యాంకింగ్ పదాలు", "నామినీ", "కనీస నిల్వ", "ఓవర్‌డ్రాఫ్ట్"),
+        },
+        "content": {
+            "en": "Quick meanings: IFSC identifies a bank branch for electronic transfers. MICR is a code printed on cheques to help identify the cheque-issuing branch. A debit reduces the balance; a credit adds money. A nominee is a person recorded to receive or claim eligible account proceeds under applicable rules; nomination does not make them a joint owner. Minimum-balance rules and any shortfall charges depend on the account and bank, so check its current schedule of charges.",
+            "hi": "संक्षिप्त अर्थ: IFSC इलेक्ट्रॉनिक हस्तांतरण के लिए बैंक शाखा पहचानता है। MICR चेक पर छपा कोड है। डेबिट से शेष राशि घटती है; क्रेडिट से पैसा जुड़ता है। नामांकित व्यक्ति लागू नियमों के तहत खाते की राशि पाने/दावा करने के लिए दर्ज व्यक्ति है; इससे वह संयुक्त मालिक नहीं बनता। न्यूनतम शेष और शुल्क खाते तथा बैंक पर निर्भर करते हैं।",
+            "kn": "ಸರಳ ಅರ್ಥಗಳು: ಎಲೆಕ್ಟ್ರಾನಿಕ್ ವರ್ಗಾವಣೆಗೆ IFSC ಬ್ಯಾಂಕ್ ಶಾಖೆಯನ್ನು ಗುರುತಿಸುತ್ತದೆ. MICR ಚೆಕ್‌ನಲ್ಲಿರುವ ಶಾಖೆ ಗುರುತು ಕೋಡ್. ಡೆಬಿಟ್ ಮಾಡಿದರೆ ಬಾಕಿ ಕಡಿಮೆಯಾಗುತ್ತದೆ; ಕ್ರೆಡಿಟ್ ಮಾಡಿದರೆ ಹಣ ಸೇರುತ್ತದೆ. ಅನ್ವಯಿಸುವ ನಿಯಮಗಳಡಿ ಖಾತೆಯ ಹಣವನ್ನು ಪಡೆಯಲು ನಾಮಿನಿಯನ್ನು ದಾಖಲಿಸುತ್ತಾರೆ; ಇದರಿಂದ ಅವರು ಜಂಟಿ ಮಾಲೀಕರಾಗುವುದಿಲ್ಲ. ಕನಿಷ್ಠ ಬಾಕಿ ಮತ್ತು ಶುಲ್ಕಗಳು ಖಾತೆ/ಬ್ಯಾಂಕ್‌ನಂತೆ ಬದಲಾಗುತ್ತವೆ.",
+            "te": "సులభ అర్థాలు: ఎలక్ట్రానిక్ బదిలీలకు IFSC బ్యాంక్ శాఖను గుర్తిస్తుంది. MICR అనేది చెక్కుపై ఉండే శాఖ గుర్తింపు కోడ్. డెబిట్ అయితే నిల్వ తగ్గుతుంది; క్రెడిట్ అయితే డబ్బు చేరుతుంది. వర్తించే నియమాల ప్రకారం ఖాతా మొత్తాన్ని పొందేందుకు నామినీని నమోదు చేస్తారు; దీనివల్ల వారు జాయింట్ యజమాని కారు. కనీస నిల్వ, ఛార్జీలు ఖాతా/బ్యాంకును బట్టి మారతాయి.",
+        },
+    },
 )
+
+# Keep common loan-document answers available in the language selected in the UI,
+# even when no external AI provider is configured.
+_LOAN_DOCUMENT_TITLES_HI = {
+    "loan_documents_agriculture": "कृषि ऋण के दस्तावेज़",
+    "loan_documents_education": "शिक्षा ऋण के दस्तावेज़",
+    "loan_documents_vehicle": "कार ऋण के दस्तावेज़",
+    "loan_documents_gold": "गोल्ड लोन के दस्तावेज़",
+    "loan_documents_home": "होम लोन के दस्तावेज़",
+}
+_LOAN_DOCUMENTS_HI = {
+    "loan_documents_agriculture": (
+        "कृषि/फसल ऋण के लिए आम तौर पर ये दस्तावेज़ तैयार रखें:\n"
+        "• भरा हुआ कृषि या फसल ऋण आवेदन-पत्र।\n"
+        "• आवेदक का पहचान और पता प्रमाण तथा हाल की पासपोर्ट आकार की तस्वीरें।\n"
+        "• जहाँ लागू हो, भूमि स्वामित्व, पट्टे या खेती का प्रमाण।\n"
+        "• फसल का विवरण, खेती का क्षेत्रफल और ऋण की ज़रूरत/राशि।\n"
+        "• बैंक माँगे तो हाल के बैंक विवरण और आय या भुगतान क्षमता का प्रमाण।\n"
+        "• कृषि उपकरण, सिंचाई या अन्य अवधि वाले ऋण के लिए, जहाँ लागू हो, आपूर्तिकर्ता का कोटेशन, परियोजना लागत और भूमि/स्थान के कागज़।\n"
+        "• सह-आवेदक, समूह या गिरवी से जुड़े कागज़, यदि लागू हों।\n\n"
+        "यह सामान्य तैयारी सूची है। बैंक, ऋण के प्रकार और स्थानीय भूमि/फसल नियमों के अनुसार दस्तावेज़ बदल सकते हैं; अपने बैंक से अंतिम सूची की पुष्टि करें।"
+    ),
+    "loan_documents_education": (
+        "विद्यार्थी के दस्तावेज़:\n"
+        "• भरा हुआ शिक्षा ऋण आवेदन-पत्र और हाल की पासपोर्ट आकार की तस्वीरें।\n"
+        "• पहचान और पते का प्रमाण।\n"
+        "• पिछली परीक्षाओं की अंकतालिकाएँ और प्रवेश परीक्षा का परिणाम, जहाँ लागू हो।\n"
+        "• कॉलेज/विश्वविद्यालय का प्रवेश पत्र या ऑफर लेटर।\n"
+        "• पाठ्यक्रम की फीस और अनुमानित पढ़ाई के खर्च का विवरण।\n"
+        "• विदेश में पढ़ाई के लिए छात्रवृत्ति पत्र और पासपोर्ट, जहाँ लागू हो।\n\n"
+        "माता-पिता/सह-आवेदक के दस्तावेज़, यदि बैंक माँगे:\n"
+        "• पहचान और पते का प्रमाण।\n"
+        "• वेतनभोगी के लिए वेतन पर्ची/Form 16; स्व-रोज़गार के लिए हाल के आयकर रिटर्न और व्यवसाय की आय का प्रमाण।\n"
+        "• हाल के बैंक विवरण।\n"
+        "• गारंटर या गिरवी के कागज़, केवल यदि आवेदन के लिए आवश्यक हों।\n\n"
+        "आवश्यकताएँ बैंक और पाठ्यक्रम के अनुसार बदल सकती हैं; आवेदन करने वाले बैंक से अंतिम सूची लें।"
+    ),
+    "loan_documents_vehicle": (
+        "कार/वाहन ऋण के लिए आम तौर पर ये दस्तावेज़ तैयार रखें:\n"
+        "• भरा हुआ ऋण आवेदन-पत्र और हाल की पासपोर्ट आकार की तस्वीरें।\n"
+        "• आवेदक का पहचान और पता प्रमाण।\n"
+        "• वेतनभोगी के लिए हाल की वेतन पर्चियाँ/Form 16; स्व-रोज़गार के लिए आयकर रिटर्न और व्यवसाय की आय का प्रमाण।\n"
+        "• हाल के बैंक विवरण।\n"
+        "• डीलर का वाहन कोटेशन/प्रो-फॉर्मा इनवॉइस और बुकिंग रसीद।\n"
+        "• पुरानी गाड़ी के लिए पंजीकरण प्रमाणपत्र, बीमा, विक्रेता/स्वामित्व के कागज़ और पहले ऋण पर खरीदी गई हो तो ऋण बंद होने का प्रमाण/NOC।\n"
+        "• सह-आवेदक के कागज़, यदि लागू हों।\n\n"
+        "यह सामान्य सूची है; बैंक और वाहन के अनुसार अतिरिक्त दस्तावेज़ माँगे जा सकते हैं।"
+    ),
+    "loan_documents_gold": (
+        "गोल्ड लोन के लिए आम तौर पर ये दस्तावेज़ तैयार रखें:\n"
+        "• भरा हुआ गोल्ड लोन आवेदन-पत्र।\n"
+        "• आवेदक का पहचान और पता प्रमाण तथा हाल की पासपोर्ट आकार की तस्वीरें।\n"
+        "• जाँच और गिरवी रखने के लिए सोने के आभूषण या पात्र सोने की वस्तुएँ।\n"
+        "• ऋण राशि जमा कराने के लिए बैंक खाते का विवरण।\n"
+        "• सह-आवेदक या अन्य गिरवी से जुड़े कागज़, यदि लागू हों।\n\n"
+        "ऋणदाता सोने की जाँच के बाद अतिरिक्त कागज़ माँग सकता है। जाने से पहले अपने बैंक/ऋणदाता से वर्तमान सूची पूछें।"
+    ),
+    "loan_documents_home": (
+        "होम लोन के लिए आम तौर पर ये दस्तावेज़ तैयार रखें:\n"
+        "• भरा हुआ आवेदन-पत्र और हाल की पासपोर्ट आकार की तस्वीरें।\n"
+        "• आवेदक और सह-आवेदक का पहचान/पता प्रमाण तथा PAN।\n"
+        "• जिनकी आय जोड़ी जा रही है, उनके आय प्रमाण: वेतनभोगी के लिए वेतन पर्ची/Form 16; स्व-रोज़गार के लिए हाल के आयकर रिटर्न और व्यवसाय की आय का प्रमाण।\n"
+        "• हाल के बैंक विवरण।\n"
+        "• संपत्ति के कागज़: बिक्री समझौता/विलेख, आवंटन या बिल्डर के कागज़, स्वीकृत नक्शा और स्वामित्व/टाइटल दस्तावेज़।\n"
+        "• निर्माण या नवीनीकरण के लिए लागत अनुमान/ठेकेदार का कोटेशन, जहाँ लागू हो।\n"
+        "• सह-आवेदक या गारंटर के पहचान और आय दस्तावेज़, यदि लागू हों।\n\n"
+        "संपत्ति और आवेदक की स्थिति के अनुसार अतिरिक्त कागज़ लग सकते हैं; अंतिम सूची अपने बैंक से लें।"
+    ),
+}
+_LOAN_DOCUMENTS_TE = {
+    "loan_documents_agriculture": (
+        "వ్యవసాయ/పంట రుణానికి సాధారణంగా అవసరమయ్యే పత్రాలు:\n"
+        "• పూర్తిగా నింపిన వ్యవసాయ లేదా పంట రుణ దరఖాస్తు.\n"
+        "• దరఖాస్తుదారుడి గుర్తింపు, చిరునామా రుజువు మరియు ఇటీవలి పాస్‌పోర్ట్‌ పరిమాణం ఫోటోలు.\n"
+        "• వర్తిస్తే, భూమి యాజమాన్యం, కౌలు లేదా సాగు చేస్తున్నట్లు రుజువు.\n"
+        "• పంట వివరాలు, సాగు విస్తీర్ణం, రుణం ఎందుకు కావాలి మరియు కోరిన మొత్తం.\n"
+        "• బ్యాంకు అడిగితే, ఇటీవలి ఖాతా వివరాలు మరియు ఆదాయం లేదా తిరిగి చెల్లించే సామర్థ్యానికి రుజువు.\n"
+        "• వ్యవసాయ పరికరాలు, నీటిపారుదల లేదా ఇతర దీర్ఘకాల రుణాలకు, వర్తిస్తే, సరఫరాదారు ధరపత్రం, ప్రాజెక్టు ఖర్చు అంచనా, భూమి/స్థల పత్రాలు.\n"
+        "• వర్తిస్తే, సహ-దరఖాస్తుదారు, సమూహం లేదా తాకట్టు పత్రాలు.\n\n"
+        "ఇది సాధారణ సిద్ధత జాబితా మాత్రమే. బ్యాంకు, రుణ రకం, స్థానిక భూమి మరియు పంట నియమాల ప్రకారం పత్రాలు మారవచ్చు. తుది జాబితాను మీ బ్యాంకుతో నిర్ధారించండి."
+    ),
+}
+for _entry in KNOWLEDGE_BASE:
+    if _entry["topic"] in _LOAN_DOCUMENTS_HI:
+        _entry["title"]["hi"] = _LOAN_DOCUMENT_TITLES_HI[_entry["topic"]]
+        _entry["content"]["hi"] = _LOAN_DOCUMENTS_HI[_entry["topic"]]
+    if _entry["topic"] in _LOAN_DOCUMENTS_TE:
+        _entry["content"]["te"] = _LOAN_DOCUMENTS_TE[_entry["topic"]]
 
 NO_MATCH_ANSWER: dict[LanguageCode, str] = {
     "en": (
-        "I can help with common document lists for education, car or vehicle, gold, home, "
-        "business, and personal loans; crop loans; loan charges; and safe borrowing. Ask "
-        "about one topic. Requirements vary by lender, so confirm the current list with "
-        "your bank."
+        "I can answer common questions about loans and EMIs, KYC, accounts and deposits, "
+        "UPI/NEFT/RTGS/IMPS, banking terms, government schemes, and bank complaints. "
+        "Please name the specific topic or scheme. For current rates, charges, eligibility, "
+        "or bank-specific rules, verify with the bank or official scheme source."
     ),
     "te": (
         "విద్యా, కారు లేదా వాహన, బంగారు, గృహ, వ్యాపార, వ్యక్తిగత రుణాల సాధారణ పత్రాల "
@@ -669,6 +889,31 @@ NO_MATCH_ANSWER: dict[LanguageCode, str] = {
         "ಒಂದು ವಿಷಯ ಕೇಳಿ. ಅಗತ್ಯಗಳು ಬ್ಯಾಂಕ್‌ಗೆ ಅನುಗುಣವಾಗಿ ಬದಲಾಗುತ್ತವೆ; ಇತ್ತೀಚಿನ ಪಟ್ಟಿಯನ್ನು "
         "ನಿಮ್ಮ ಬ್ಯಾಂಕ್‌ನಿಂದ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."
     ),
+}
+
+OUT_OF_SCOPE_ANSWER: dict[LanguageCode, str] = {
+    "en": "I’m sorry, but the FinAccess Guide focuses on banking help, such as accounts, loans, payments, and government banking schemes. Please ask a banking-related question.",
+    "hi": "क्षमा करें, FinAccess Guide बैंकिंग सहायता—जैसे खाते, ऋण, भुगतान और सरकारी बैंकिंग योजनाओं—पर केंद्रित है। कृपया बैंकिंग से जुड़ा प्रश्न पूछें।",
+    "kn": "ಕ್ಷಮಿಸಿ, FinAccess Guide ಖಾತೆ, ಸಾಲ, ಪಾವತಿ ಮತ್ತು ಸರ್ಕಾರಿ ಬ್ಯಾಂಕಿಂಗ್ ಯೋಜನೆಗಳಂತಹ ಬ್ಯಾಂಕಿಂಗ್ ಸಹಾಯಕ್ಕೆ ಮಾತ್ರ ಕೇಂದ್ರೀಕರಿಸಿದೆ. ದಯವಿಟ್ಟು ಬ್ಯಾಂಕಿಂಗ್ ಸಂಬಂಧಿತ ಪ್ರಶ್ನೆ ಕೇಳಿ.",
+    "te": "క్షమించండి, FinAccess Guide ఖాతాలు, రుణాలు, చెల్లింపులు, ప్రభుత్వ బ్యాంకింగ్ పథకాల వంటి బ్యాంకింగ్ సహాయంపై దృష్టి పెడుతుంది. దయచేసి బ్యాంకింగ్‌కు సంబంధించిన ప్రశ్న అడగండి.",
+}
+
+NO_REVIEWED_ANSWER_IN_LANGUAGE: dict[LanguageCode, str] = {
+    "en": "I do not have a reviewed answer for this topic in English yet. Please ask about another banking topic or check with your bank for help.",
+    "hi": "इस विषय पर हिंदी में सत्यापित उत्तर अभी उपलब्ध नहीं है। कृपया बैंक से सहायता लें या बैंकिंग के किसी अन्य विषय के बारे में पूछें।",
+    "kn": "ಈ ವಿಷಯಕ್ಕೆ ಕನ್ನಡದಲ್ಲಿ ಪರಿಶೀಲಿತ ಉತ್ತರ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ಬ್ಯಾಂಕಿನಿಂದ ಸಹಾಯ ಪಡೆಯಿರಿ ಅಥವಾ ಬೇರೆ ಬ್ಯಾಂಕಿಂಗ್ ವಿಷಯವನ್ನು ಕೇಳಿ.",
+    "te": "ఈ అంశంపై తెలుగులో ధృవీకరించిన సమాధానం ఇంకా లేదు. దయచేసి మీ బ్యాంకును సంప్రదించండి లేదా మరో బ్యాంకింగ్ అంశం గురించి అడగండి.",
+}
+
+_BANKING_SCOPE_TERMS = {
+    "bank", "banking", "loan", "loans", "emi", "kyc", "account", "accounts",
+    "deposit", "withdrawal", "withdraw", "interest", "charge", "charges", "fee",
+    "upi", "neft", "rtgs", "imps", "atm", "debit", "credit", "card", "cards",
+    "scheme", "schemes", "jan dhan", "mudra", "kcc", "ifsc", "micr", "fraud",
+    "complaint", "complaints", "cheque", "passbook", "nominee", "overdraft",
+    "बैंक", "खाता", "ऋण", "कर्ज", "ब्याज", "योजना", "बैंकिंग",
+    "ಬ್ಯಾಂಕ್", "ಖಾತೆ", "ಸಾಲ", "ಬಡ್ಡಿ", "ಯೋಜನೆ", "ಬ್ಯಾಂಕಿಂಗ್",
+    "బ్యాంక్", "ఖాతా", "రుణం", "వడ్డీ", "పథకం", "బ్యాంకింగ్",
 }
 
 DISCLAIMER: dict[LanguageCode, str] = {
@@ -726,15 +971,31 @@ def retrieve_references(question: str, language: LanguageCode, limit: int = 2) -
     }
     if question_terms.intersection(document_terms):
         loan_document_matches: list[tuple[int, KnowledgeEntry]] = []
+        generic_document_terms = document_terms | {
+            "loan", "loans", "for", "the", "a", "an", "my", "what", "which",
+            "list", "show", "give", "me", "i", "do", "need", "are", "is",
+        }
+        specific_question_terms = question_terms - generic_document_terms
         for entry in KNOWLEDGE_BASE:
             if not entry["topic"].startswith("loan_documents_"):
                 continue
 
             match_score = 0
+            specific_keyword_terms: set[str] = set()
             for keyword in _keywords_for_language(entry, language):
                 normalized_keyword = _normalize(keyword)
                 if normalized_keyword and f" {normalized_keyword} " in normalized_question:
                     match_score = max(match_score, len(normalized_keyword.split()))
+                specific_keyword_terms.update(
+                    term for term in normalized_keyword.split()
+                    if term not in generic_document_terms and len(term) > 2
+                )
+            # Also match when users put the loan type and "documents" in an
+            # unusual order, such as "loan documents for education".
+            match_score = max(
+                match_score,
+                len(specific_question_terms & specific_keyword_terms),
+            )
             if match_score:
                 loan_document_matches.append((match_score, entry))
 
@@ -780,15 +1041,37 @@ def fallback_answer(
     """Return a direct, no-network answer in the selected UI language."""
     matched = references if references is not None else retrieve_references(request.question, request.language)
     if not matched:
+        normalized_question = _normalize(request.question)
+        if not any(_normalize(term) in normalized_question for term in _BANKING_SCOPE_TERMS):
+            return OUT_OF_SCOPE_ANSWER.get(request.language, OUT_OF_SCOPE_ANSWER["en"]), []
         return NO_MATCH_ANSWER.get(request.language, NO_MATCH_ANSWER["en"]), []
 
+    if any(request.language not in entry["content"] for entry in matched):
+        return NO_REVIEWED_ANSWER_IN_LANGUAGE[request.language], []
+
     answer = "\n\n".join(
-        entry["content"].get(request.language, entry["content"]["en"])
+        entry["content"][request.language]
         for entry in matched
     )
+    source_free_checklists = {
+        "loan_documents_agriculture",
+        "loan_documents_education",
+        "loan_documents_gold",
+        "loan_documents_home",
+        "loan_documents_vehicle",
+    }
+    if all(entry["topic"] in source_free_checklists for entry in matched):
+        return answer, []
+
+    reference_titles = {
+        "en": "Official reference",
+        "hi": "\u0906\u0927\u093f\u0915\u093e\u0930\u093f\u0915 \u0938\u0902\u0926\u0930\u094d\u092d",
+        "kn": "\u0c85\u0927\u0cbf\u0915\u0cc3\u0924 \u0c89\u0932\u094d\u0932\u0947\u0916",
+        "te": "\u0c85\u0927\u0c3f\u0c15\u0c3e\u0c30\u0c3f\u0c15 \u0c38\u0c42\u0c1a\u0c28",
+    }
     sources = [
-        f"{entry['title'].get(request.language, entry['title']['en'])}|||{entry['source_url']}"
-        if entry.get("source_url") else entry["title"].get(request.language, entry["title"]["en"])
+        f"{entry['title'].get(request.language, reference_titles[request.language])}|||{entry['source_url']}"
+        if entry.get("source_url") else entry["title"].get(request.language, reference_titles[request.language])
         for entry in matched
     ]
     return answer, sources
@@ -817,18 +1100,39 @@ def _redact_secrets(text: str) -> str:
 
 def generate_answer(request: GuideRequest) -> tuple[str, list[str]]:
     """Generate a contextual answer, grounded in relevant local references when available."""
+    direct_references = retrieve_references(request.question, request.language)
+    if (
+        direct_references
+        and all(entry["topic"].startswith("loan_documents_") for entry in direct_references)
+        and all(
+            request.language in entry["content"]
+            and request.language in entry["title"]
+            for entry in direct_references
+        )
+    ):
+        # A directly asked, reviewed checklist should remain available without an
+        # AI key, even when earlier turns are present in the conversation.
+        return fallback_answer(request, direct_references)
+
     retrieval_question = " ".join(
         [turn.question for turn in request.history[-3:]] + [request.question]
     )
     references = retrieve_references(retrieval_question, request.language)
+    if (
+        references
+        and not request.history
+        and all(entry["topic"].startswith("loan_documents_") for entry in references)
+        and all(
+            request.language in entry["content"]
+            and request.language in entry["title"]
+            for entry in references
+        )
+    ):
+        return fallback_answer(request, references)
+
     settings = get_settings()
     if not _llm_is_configured():
-        if references and not request.history and request.language == "en":
-            return fallback_answer(request, references)
-        raise GuideNotConfiguredError(
-            "The Guide's AI service is not configured. Set LLM_API_KEY in backend/.env "
-            "or configure an OpenAI-compatible LLM_BASE_URL, then restart the backend."
-        )
+        return fallback_answer(request, references)
 
     client_options: dict[str, str | float | int] = {
         "api_key": settings.llm_api_key or "local",

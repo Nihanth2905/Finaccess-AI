@@ -13,7 +13,6 @@ const bankForms = {
     { type: "individualAccount", title: "Account Opening Form for Resident Individuals (Hindi)", language: "hi", file: "SBI Account Opening Form-Resident Individual-Hindi.pdf" },
     { type: "individualAccount", title: "Account Opening Form for Resident Individuals (Kannada)", language: "kn", file: "SBI ACCOUNT OPENING FORM-RESIDENT INDIVIDUAL-KANNADA.pdf" },
     { type: "individualAccount", title: "Account Opening Form for Resident Individuals (Telugu)", language: "te", file: "SBI Account Opening Form-Resident Individual-Telugu.pdf" },
-    { type: "nominationAccount", title: "Account Opening Form for SB / TD with Nomination (Kannada)", language: "kn", file: "account-opening-form-for-individuals-sb-td-nomination-kannada_copy.pdf" },
     { type: "deposit", title: "Deposit Slip (English)", language: "en", file: "SBI Deposit Slip-English (1)_copy.pdf" },
     { type: "deposit", title: "Deposit Slip (Hindi)", language: "hi", file: "SBI Deposit Slip-Hindi.pdf" },
     { type: "deposit", title: "Deposit Slip (Kannada)", language: "kn", file: "SBI Deposit Slip-KANNADA.pdf" },
@@ -64,47 +63,63 @@ const bankForms = {
 const localizedFormTitles = {
   en: {
     individualAccount: "Account Opening Form for Resident Individuals",
-    nominationAccount: "SB / TD Account Opening Form with Nomination",
     deposit: "Deposit Slip",
     withdrawal: "Withdrawal Slip",
     agricultureLoan: "Agriculture Loan Application Form",
     nationalSavingsAccount: "Account Opening Form for National Savings Schemes",
     loanWithdrawal: "Loan / Withdrawal Application Form",
     payIn: "Pay-in / Deposit Slip",
-    shgAccount: "SHG Savings Bank Account Opening Form"
+    shgAccount: "SHG Savings Bank Account Opening Form",
+    dormantActivationProcedure: "Procedure for Dormant / Inoperative Account Activation",
+    dormantActivationRequest: "Dormant / Inoperative Account Activation Request",
+    customerRequest: "Customer Request Letter for Various Services",
+    neftRtgs: "NEFT / RTGS Application",
+    ddApplication: "Bankers' Cheque / Draft / Pay Order Application"
   },
   te: {
     individualAccount: "వ్యక్తిగత ఖాతా ప్రారంభ దరఖాస్తు",
-    nominationAccount: "నామినేషన్‌తో SB / TD ఖాతా ప్రారంభ దరఖాస్తు",
     deposit: "డిపాజిట్ స్లిప్",
     withdrawal: "విత్‌డ్రాయల్ స్లిప్",
     agricultureLoan: "వ్యవసాయ రుణ దరఖాస్తు ఫారం",
     nationalSavingsAccount: "జాతీయ పొదుపు పథకాల ఖాతా ప్రారంభ దరఖాస్తు",
     loanWithdrawal: "రుణం / ఉపసంహరణ దరఖాస్తు",
     payIn: "చెల్లింపు / డిపాజిట్ స్లిప్",
-    shgAccount: "స్వయం సహాయక సంఘం పొదుపు ఖాతా ప్రారంభ దరఖాస్తు"
+    shgAccount: "స్వయం సహాయక సంఘం పొదుపు ఖాతా ప్రారంభ దరఖాస్తు",
+    dormantActivationProcedure: "నిష్క్రియ ఖాతాను తిరిగి ప్రారంభించే విధానం",
+    dormantActivationRequest: "నిష్క్రియ ఖాతాను తిరిగి ప్రారంభించే దరఖాస్తు",
+    customerRequest: "వివిధ సేవల కోసం కస్టమర్ అభ్యర్థన లేఖ",
+    neftRtgs: "NEFT / RTGS దరఖాస్తు",
+    ddApplication: "బ్యాంకర్స్ చెక్ / డ్రాఫ్ట్ / పే ఆర్డర్ దరఖాస్తు"
   },
   hi: {
     individualAccount: "व्यक्तिगत खाता खोलने का फॉर्म",
-    nominationAccount: "नामांकन सहित SB / TD खाता खोलने का फॉर्म",
     deposit: "जमा पर्ची",
     withdrawal: "निकासी पर्ची",
     agricultureLoan: "कृषि ऋण आवेदन पत्र",
     nationalSavingsAccount: "राष्ट्रीय बचत योजनाओं के लिए खाता खोलने का आवेदन",
     loanWithdrawal: "ऋण / निकासी आवेदन पत्र",
     payIn: "जमा पर्ची",
-    shgAccount: "स्वयं सहायता समूह बचत खाता खोलने का फॉर्म"
+    shgAccount: "स्वयं सहायता समूह बचत खाता खोलने का फॉर्म",
+    dormantActivationProcedure: "निष्क्रिय खाते को फिर से चालू करने की प्रक्रिया",
+    dormantActivationRequest: "निष्क्रिय खाते को फिर से चालू करने का अनुरोध",
+    customerRequest: "विभिन्न सेवाओं के लिए ग्राहक अनुरोध पत्र",
+    neftRtgs: "NEFT / RTGS आवेदन",
+    ddApplication: "बैंकर चेक / ड्राफ्ट / पे ऑर्डर आवेदन"
   },
   kn: {
     individualAccount: "ವೈಯಕ್ತಿಕ ಖಾತೆ ತೆರೆಯುವ ಅರ್ಜಿ",
-    nominationAccount: "ನಾಮನಿರ್ದೇಶನದೊಂದಿಗೆ SB / TD ಖಾತೆ ತೆರೆಯುವ ಅರ್ಜಿ",
     deposit: "ಠೇವಣಿ ಚೀಟಿ",
     withdrawal: "ಹಣ ಹಿಂಪಡೆಯುವ ಚೀಟಿ",
     agricultureLoan: "ಕೃಷಿ ಸಾಲದ ಅರ್ಜಿ",
     nationalSavingsAccount: "ರಾಷ್ಟ್ರೀಯ ಉಳಿತಾಯ ಯೋಜನೆಗಳ ಖಾತೆ ತೆರೆಯುವ ಅರ್ಜಿ",
     loanWithdrawal: "ಸಾಲ / ಹಣ ಹಿಂಪಡೆಯುವ ಅರ್ಜಿ",
     payIn: "ಪಾವತಿ / ಠೇವಣಿ ಚೀಟಿ",
-    shgAccount: "ಸ್ವಸಹಾಯ ಗುಂಪಿನ ಉಳಿತಾಯ ಖಾತೆ ತೆರೆಯುವ ಅರ್ಜಿ"
+    shgAccount: "ಸ್ವಸಹಾಯ ಗುಂಪಿನ ಉಳಿತಾಯ ಖಾತೆ ತೆರೆಯುವ ಅರ್ಜಿ",
+    dormantActivationProcedure: "ನಿಷ್ಕ್ರಿಯ ಖಾತೆಯನ್ನು ಮತ್ತೆ ಸಕ್ರಿಯಗೊಳಿಸುವ ವಿಧಾನ",
+    dormantActivationRequest: "ನಿಷ್ಕ್ರಿಯ ಖಾತೆಯನ್ನು ಮತ್ತೆ ಸಕ್ರಿಯಗೊಳಿಸುವ ವಿನಂತಿ",
+    customerRequest: "ವಿವಿಧ ಸೇವೆಗಳಿಗಾಗಿ ಗ್ರಾಹಕರ ವಿನಂತಿ ಪತ್ರ",
+    neftRtgs: "NEFT / RTGS ಅರ್ಜಿ",
+    ddApplication: "ಬ್ಯಾಂಕರ್ಸ್ ಚೆಕ್ / ಡ್ರಾಫ್ಟ್ / ಪೇ ಆರ್ಡರ್ ಅರ್ಜಿ"
   }
 };
 
@@ -403,7 +418,12 @@ export default function BankForms({ language }) {
   const [bank, setBank] = useState("State Bank of India");
   const [documentIndex, setDocumentIndex] = useState(0);
   const bankDocuments = bankForms[bank];
-  const documents = bankDocuments.filter((document) => document.language === language);
+  const documentTypes = [...new Set(bankDocuments.map((document) => document.type))];
+  const documents = documentTypes.map((type) =>
+    bankDocuments.find((document) => document.type === type && document.language === language)
+    || bankDocuments.find((document) => document.type === type && document.language === "en")
+    || bankDocuments.find((document) => document.type === type)
+  );
   const selectedDocument = documents[documentIndex];
   const documentUrl = selectedDocument ? `/bank-forms/${encodeURIComponent(selectedDocument.file)}#toolbar=0` : null;
   const formUi = localizedFormUi[language] || localizedFormUi.en;

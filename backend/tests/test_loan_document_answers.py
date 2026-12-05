@@ -8,14 +8,15 @@ from app.models.schemas import GuideRequest
 class LoanDocumentAnswersTest(unittest.TestCase):
     def test_returns_matching_simple_checklist_for_each_loan_type(self) -> None:
         cases = (
-            ("education loan", "Education loan documents"),
-            ("car loan", "Car or vehicle loan documents"),
-            ("gold loan", "Gold loan documents"),
-            ("home loan", "Home loan documents"),
-            ("business loan", "Business loan documents"),
-            ("personal loan", "Personal loan documents"),
+            ("education loan", "Education loan documents", "examination marksheets"),
+            ("car loan", "Car or vehicle loan documents", "Vehicle pro-forma invoice/price quotation"),
+            ("gold loan", "Gold loan documents", "gold items to be appraised and pledged"),
+            ("home loan", "Home loan documents", "sale agreement/deed"),
+            ("agriculture loan", "Agriculture and crop loan documents", "land ownership, lease, or cultivation proof"),
+            ("business loan", "Business loan documents", "COMMON DOCUMENTS"),
+            ("personal loan", "Personal loan documents", "Common documents for a personal loan"),
         )
-        for loan_type, expected_source in cases:
+        for loan_type, expected_source, expected_content in cases:
             with self.subTest(loan_type=loan_type):
                 request = GuideRequest(
                     question=f"What documents do I need for a {loan_type}?",
@@ -23,10 +24,12 @@ class LoanDocumentAnswersTest(unittest.TestCase):
                 )
                 answer, sources = generate_answer(request)
 
-                self.assertEqual(sources, [expected_source])
-                self.assertIn("Common documents", answer)
+                self.assertEqual([source.split("|||")[0] for source in sources], [expected_source])
+                self.assertIn(expected_content.casefold(), answer.casefold())
                 self.assertNotIn("crop details", answer)
                 self.assertNotIn("land or tenancy", answer)
+                if loan_type in {"education loan", "gold loan", "home loan", "car loan", "agriculture loan"}:
+                    self.assertEqual(sources, [])
 
     def test_document_answers_do_not_call_the_language_model(self) -> None:
         request = GuideRequest(
@@ -39,7 +42,24 @@ class LoanDocumentAnswersTest(unittest.TestCase):
         ):
             answer, _ = generate_answer(request)
 
-        self.assertIn("dealer's written price quote", answer)
+        self.assertIn("Vehicle dealer quotation/pro-forma invoice", answer)
+
+    def test_direct_loan_document_question_works_without_ai_key_after_prior_turns(self) -> None:
+        request = GuideRequest(
+            question="documents for gold loan",
+            language="en",
+            history=[
+                {
+                    "question": "What is the interest rate on a personal loan?",
+                    "answer": "Rates vary by lender.",
+                }
+            ],
+        )
+        with patch("app.core.rag_engine._llm_is_configured", return_value=False):
+            answer, sources = generate_answer(request)
+
+        self.assertIn("gold ornaments or other eligible gold items to be appraised and pledged", answer)
+        self.assertEqual([source.split("|||")[0] for source in sources], ["Gold loan documents"])
 
     def test_business_loan_answer_omits_repeated_lender_checklist_message(self) -> None:
         request = GuideRequest(
@@ -65,8 +85,21 @@ class LoanDocumentAnswersTest(unittest.TestCase):
                     GuideRequest(question=question, language=language)
                 )
 
-                self.assertIn(expected_phrase, answer)
+                self.assertIn(expected_phrase.casefold(), answer.casefold())
                 self.assertNotIn("Requirements vary by bank and business", answer)
+
+    def test_education_loan_answer_is_available_in_hindi_without_an_ai_provider(self) -> None:
+        with patch("app.core.rag_engine._llm_is_configured", return_value=False):
+            answer, sources = generate_answer(
+                GuideRequest(
+                    question="I want apply for education loan what documents I have submit to bank",
+                    language="hi",
+                )
+            )
+
+        self.assertIn("शिक्षा ऋण के लिए आम तौर पर", answer)
+        self.assertNotIn("Common documents", answer)
+        self.assertEqual(sources, [])
 
     def test_non_document_loan_question_does_not_return_document_checklist(self) -> None:
         references = retrieve_references("What is the interest rate on a car loan?", "en")
